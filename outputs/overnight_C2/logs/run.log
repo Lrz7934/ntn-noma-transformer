@@ -1,0 +1,133 @@
+[master 2026-06-02 02:52:59] ============================================================
+[master 2026-06-02 02:52:59] Overnight-C2 START (NOMA-compliant alpha)
+[master 2026-06-02 02:52:59] ============================================================
+[master 2026-06-02 02:52:59] ------------ C1p ------------
+[C1p 02:53:01] device=mps
+[C1p 02:53:01] device=mps
+[C1p 02:53:01] alpha range = [0.05, 0.45]
+[C1p 02:53:01] alpha range = [0.05, 0.45]
+[C1p 02:53:01] generating train/val/test ...
+[C1p 02:53:01] generating train/val/test ...
+[C1p 02:57:17]   data ready in 256.2s
+[C1p 02:57:17]   data ready in 256.2s
+/Users/ruizhili/Desktop/论文/topic1_NTN/src/models/transformer_with_power.py:109: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=c.n_layers)
+[C1p 02:57:17] model params = 211,073
+[C1p 02:57:17] model params = 211,073
+[C1p 02:57:18] start training (loss=JointPowerLossConfig(lambda_sr=1.0, lambda_bce=0.5, lambda_col=10.0, lambda_row=5.0, lambda_sic=0.0, min_gain_gap=1.5, Pt=1.0)) ...
+[C1p 02:57:18] start training (loss=JointPowerLossConfig(lambda_sr=1.0, lambda_bce=0.5, lambda_col=10.0, lambda_row=5.0, lambda_sic=0.0, min_gain_gap=1.5, Pt=1.0)) ...
+[C1p 02:57:53]   ep   5/50 loss=-6.287 sr_t=7.924 sr_v=4.235 α=(0.450±0.000) t=35s
+[C1p 02:57:53]   ep   5/50 loss=-6.287 sr_t=7.924 sr_v=4.235 α=(0.450±0.000) t=35s
+[C1p 02:58:28]   ep  10/50 loss=-6.457 sr_t=8.157 sr_v=4.238 α=(0.450±0.000) t=70s
+[C1p 02:58:28]   ep  10/50 loss=-6.457 sr_t=8.157 sr_v=4.238 α=(0.450±0.000) t=70s
+[C1p 02:59:02]   ep  15/50 loss=-6.564 sr_t=8.477 sr_v=4.470 α=(0.450±0.000) t=104s
+[C1p 02:59:02]   ep  15/50 loss=-6.564 sr_t=8.477 sr_v=4.470 α=(0.450±0.000) t=104s
+[C1p 02:59:36]   ep  20/50 loss=-6.682 sr_t=8.761 sr_v=4.741 α=(0.450±0.000) t=138s
+[C1p 02:59:36]   ep  20/50 loss=-6.682 sr_t=8.761 sr_v=4.741 α=(0.450±0.000) t=138s
+[C1p 03:00:11]   ep  25/50 loss=-6.780 sr_t=8.926 sr_v=4.884 α=(0.450±0.000) t=172s
+[C1p 03:00:11]   ep  25/50 loss=-6.780 sr_t=8.926 sr_v=4.884 α=(0.450±0.000) t=172s
+[C1p 03:00:45]   ep  30/50 loss=-6.849 sr_t=8.995 sr_v=4.947 α=(0.450±0.000) t=207s
+[C1p 03:00:45]   ep  30/50 loss=-6.849 sr_t=8.995 sr_v=4.947 α=(0.450±0.000) t=207s
+[C1p 03:01:19]   ep  35/50 loss=-6.897 sr_t=9.006 sr_v=4.972 α=(0.450±0.000) t=241s
+[C1p 03:01:19]   ep  35/50 loss=-6.897 sr_t=9.006 sr_v=4.972 α=(0.450±0.000) t=241s
+[C1p 03:01:53]   ep  40/50 loss=-6.934 sr_t=9.070 sr_v=5.005 α=(0.450±0.000) t=275s
+[C1p 03:01:53]   ep  40/50 loss=-6.934 sr_t=9.070 sr_v=5.005 α=(0.450±0.000) t=275s
+[C1p 03:02:28]   ep  45/50 loss=-6.983 sr_t=9.221 sr_v=5.005 α=(0.450±0.000) t=310s
+[C1p 03:02:28]   ep  45/50 loss=-6.983 sr_t=9.221 sr_v=5.005 α=(0.450±0.000) t=310s
+[C1p 03:03:02]   ep  50/50 loss=-7.007 sr_t=9.234 sr_v=5.016 α=(0.450±0.000) t=344s
+[C1p 03:03:02]   ep  50/50 loss=-7.007 sr_t=9.234 sr_v=5.016 α=(0.450±0.000) t=344s
+[C1p 03:03:02] saved ckpt -> outputs/overnight_C2/checkpoints/C1p/last.pt
+[C1p 03:03:02] saved ckpt -> outputs/overnight_C2/checkpoints/C1p/last.pt
+[C1p 03:04:20] saved eval -> outputs/overnight_C2/logs/C1p_eval.md / .csv
+[C1p 03:04:20] saved eval -> outputs/overnight_C2/logs/C1p_eval.md / .csv
+[C1p 03:04:21] DONE in 422s
+[C1p 03:04:21] DONE in 422s
+[master 2026-06-02 03:04:21] C1p DONE in 682s
+[master 2026-06-02 03:04:21] ------------ C2p ------------
+[C2p 03:04:23] device=mps
+[C2p 03:04:23] device=mps
+[C2p 03:04:23] alpha range = [0.05, 0.3]
+[C2p 03:04:23] alpha range = [0.05, 0.3]
+[C2p 03:04:23] generating train/val/test ...
+[C2p 03:04:23] generating train/val/test ...
+[C2p 03:08:37]   data ready in 254.3s
+[C2p 03:08:37]   data ready in 254.3s
+/Users/ruizhili/Desktop/论文/topic1_NTN/src/models/transformer_with_power.py:109: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=c.n_layers)
+[C2p 03:08:37] model params = 211,073
+[C2p 03:08:37] model params = 211,073
+[C2p 03:08:38] start training (loss=JointPowerLossConfig(lambda_sr=1.0, lambda_bce=0.5, lambda_col=10.0, lambda_row=5.0, lambda_sic=0.0, min_gain_gap=1.5, Pt=1.0)) ...
+[C2p 03:08:38] start training (loss=JointPowerLossConfig(lambda_sr=1.0, lambda_bce=0.5, lambda_col=10.0, lambda_row=5.0, lambda_sic=0.0, min_gain_gap=1.5, Pt=1.0)) ...
+[C2p 03:09:13]   ep   5/50 loss=-5.933 sr_t=7.636 sr_v=4.015 α=(0.300±0.000) t=35s
+[C2p 03:09:13]   ep   5/50 loss=-5.933 sr_t=7.636 sr_v=4.015 α=(0.300±0.000) t=35s
+[C2p 03:09:47]   ep  10/50 loss=-6.146 sr_t=7.840 sr_v=4.088 α=(0.300±0.000) t=69s
+[C2p 03:09:47]   ep  10/50 loss=-6.146 sr_t=7.840 sr_v=4.088 α=(0.300±0.000) t=69s
+[C2p 03:10:21]   ep  15/50 loss=-6.238 sr_t=7.943 sr_v=4.175 α=(0.300±0.000) t=103s
+[C2p 03:10:21]   ep  15/50 loss=-6.238 sr_t=7.943 sr_v=4.175 α=(0.300±0.000) t=103s
+[C2p 03:10:55]   ep  20/50 loss=-6.319 sr_t=8.090 sr_v=4.293 α=(0.300±0.000) t=137s
+[C2p 03:10:55]   ep  20/50 loss=-6.319 sr_t=8.090 sr_v=4.293 α=(0.300±0.000) t=137s
+[C2p 03:11:29]   ep  25/50 loss=-6.382 sr_t=8.187 sr_v=4.350 α=(0.300±0.000) t=171s
+[C2p 03:11:29]   ep  25/50 loss=-6.382 sr_t=8.187 sr_v=4.350 α=(0.300±0.000) t=171s
+[C2p 03:12:03]   ep  30/50 loss=-6.431 sr_t=8.233 sr_v=4.397 α=(0.300±0.000) t=204s
+[C2p 03:12:03]   ep  30/50 loss=-6.431 sr_t=8.233 sr_v=4.397 α=(0.300±0.000) t=204s
+[C2p 03:12:36]   ep  35/50 loss=-6.465 sr_t=8.282 sr_v=4.481 α=(0.300±0.000) t=238s
+[C2p 03:12:36]   ep  35/50 loss=-6.465 sr_t=8.282 sr_v=4.481 α=(0.300±0.000) t=238s
+[C2p 03:13:10]   ep  40/50 loss=-6.527 sr_t=8.555 sr_v=4.613 α=(0.300±0.000) t=272s
+[C2p 03:13:10]   ep  40/50 loss=-6.527 sr_t=8.555 sr_v=4.613 α=(0.300±0.000) t=272s
+[C2p 03:13:44]   ep  45/50 loss=-6.577 sr_t=8.630 sr_v=4.677 α=(0.300±0.000) t=306s
+[C2p 03:13:44]   ep  45/50 loss=-6.577 sr_t=8.630 sr_v=4.677 α=(0.300±0.000) t=306s
+[C2p 03:14:18]   ep  50/50 loss=-6.628 sr_t=8.791 sr_v=4.702 α=(0.300±0.000) t=340s
+[C2p 03:14:18]   ep  50/50 loss=-6.628 sr_t=8.791 sr_v=4.702 α=(0.300±0.000) t=340s
+[C2p 03:14:18] saved ckpt -> outputs/overnight_C2/checkpoints/C2p/last.pt
+[C2p 03:14:18] saved ckpt -> outputs/overnight_C2/checkpoints/C2p/last.pt
+[C2p 03:15:37] saved eval -> outputs/overnight_C2/logs/C2p_eval.md / .csv
+[C2p 03:15:37] saved eval -> outputs/overnight_C2/logs/C2p_eval.md / .csv
+[C2p 03:15:37] DONE in 419s
+[C2p 03:15:37] DONE in 419s
+[master 2026-06-02 03:15:38] C2p DONE in 677s
+[master 2026-06-02 03:15:38] ------------ C3p ------------
+[C3p 03:15:40] device=mps
+[C3p 03:15:40] device=mps
+[C3p 03:15:40] alpha range = [0.05, 0.45]
+[C3p 03:15:40] alpha range = [0.05, 0.45]
+[C3p 03:15:40] generating train/val/test ...
+[C3p 03:15:40] generating train/val/test ...
+[C3p 03:19:55]   data ready in 255.5s
+[C3p 03:19:55]   data ready in 255.5s
+/Users/ruizhili/Desktop/论文/topic1_NTN/src/models/transformer_with_power.py:109: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=c.n_layers)
+[C3p 03:19:55] model params = 211,073
+[C3p 03:19:55] model params = 211,073
+[C3p 03:19:56] start training (loss=JointPowerLossConfig(lambda_sr=1.0, lambda_bce=0.5, lambda_col=10.0, lambda_row=5.0, lambda_sic=50.0, min_gain_gap=1.5, Pt=1.0)) ...
+[C3p 03:19:56] start training (loss=JointPowerLossConfig(lambda_sr=1.0, lambda_bce=0.5, lambda_col=10.0, lambda_row=5.0, lambda_sic=50.0, min_gain_gap=1.5, Pt=1.0)) ...
+[C3p 03:20:30]   ep   5/50 loss=-6.196 sr_t=8.044 sr_v=4.236 α=(0.450±0.000) t=34s
+[C3p 03:20:30]   ep   5/50 loss=-6.196 sr_t=8.044 sr_v=4.236 α=(0.450±0.000) t=34s
+[C3p 03:21:04]   ep  10/50 loss=-6.395 sr_t=8.514 sr_v=4.373 α=(0.450±0.000) t=68s
+[C3p 03:21:04]   ep  10/50 loss=-6.395 sr_t=8.514 sr_v=4.373 α=(0.450±0.000) t=68s
+[C3p 03:21:37]   ep  15/50 loss=-6.546 sr_t=8.902 sr_v=4.708 α=(0.450±0.000) t=101s
+[C3p 03:21:37]   ep  15/50 loss=-6.546 sr_t=8.902 sr_v=4.708 α=(0.450±0.000) t=101s
+[C3p 03:22:11]   ep  20/50 loss=-6.674 sr_t=9.092 sr_v=4.885 α=(0.450±0.000) t=134s
+[C3p 03:22:11]   ep  20/50 loss=-6.674 sr_t=9.092 sr_v=4.885 α=(0.450±0.000) t=134s
+[C3p 03:22:44]   ep  25/50 loss=-6.772 sr_t=9.183 sr_v=4.959 α=(0.450±0.000) t=168s
+[C3p 03:22:44]   ep  25/50 loss=-6.772 sr_t=9.183 sr_v=4.959 α=(0.450±0.000) t=168s
+[C3p 03:23:18]   ep  30/50 loss=-6.833 sr_t=9.234 sr_v=4.984 α=(0.450±0.000) t=201s
+[C3p 03:23:18]   ep  30/50 loss=-6.833 sr_t=9.234 sr_v=4.984 α=(0.450±0.000) t=201s
+[C3p 03:23:51]   ep  35/50 loss=-6.873 sr_t=9.252 sr_v=5.004 α=(0.450±0.000) t=235s
+[C3p 03:23:51]   ep  35/50 loss=-6.873 sr_t=9.252 sr_v=5.004 α=(0.450±0.000) t=235s
+[C3p 03:24:25]   ep  40/50 loss=-6.904 sr_t=9.272 sr_v=5.008 α=(0.450±0.000) t=268s
+[C3p 03:24:25]   ep  40/50 loss=-6.904 sr_t=9.272 sr_v=5.008 α=(0.450±0.000) t=268s
+[C3p 03:24:58]   ep  45/50 loss=-6.929 sr_t=9.289 sr_v=5.013 α=(0.450±0.000) t=302s
+[C3p 03:24:58]   ep  45/50 loss=-6.929 sr_t=9.289 sr_v=5.013 α=(0.450±0.000) t=302s
+[C3p 03:25:31]   ep  50/50 loss=-6.949 sr_t=9.290 sr_v=5.016 α=(0.450±0.000) t=335s
+[C3p 03:25:31]   ep  50/50 loss=-6.949 sr_t=9.290 sr_v=5.016 α=(0.450±0.000) t=335s
+[C3p 03:25:31] saved ckpt -> outputs/overnight_C2/checkpoints/C3p/last.pt
+[C3p 03:25:31] saved ckpt -> outputs/overnight_C2/checkpoints/C3p/last.pt
+[C3p 03:26:50] saved eval -> outputs/overnight_C2/logs/C3p_eval.md / .csv
+[C3p 03:26:50] saved eval -> outputs/overnight_C2/logs/C3p_eval.md / .csv
+[C3p 03:26:51] DONE in 414s
+[C3p 03:26:51] DONE in 414s
+[master 2026-06-02 03:26:51] C3p DONE in 673s
+[master 2026-06-02 03:26:51] ------------ generating report ------------
+saved -> outputs/overnight_C2/figures/fig_C2_compare_all.png
+saved -> outputs/overnight_C2/comparison_report_C2.md
+[master 2026-06-02 03:26:52] ------------ git commit ------------

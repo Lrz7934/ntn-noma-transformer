@@ -79,3 +79,35 @@
 [master 2026-06-02 02:03:49] ------------------------------------------------------------
 [report] saved -> outputs/overnight_C/comparison_report_C.md
 [master 2026-06-02 02:03:49] Committing overnight-C results to git ...
+[main 0a051c8] overnight-C: PowerHead joint pair+power exploration (C1/C2/C3)
+ 22 files changed, 2629 insertions(+)
+ create mode 100644 outputs/overnight_C/comparison_report_C.md
+ create mode 100644 outputs/overnight_C/figures/C1_training_curve.png
+ create mode 100644 outputs/overnight_C/figures/C2_training_curve.png
+ create mode 100644 outputs/overnight_C/figures/C3_training_curve.png
+ create mode 100644 outputs/overnight_C/logs/C1_eval.csv
+ create mode 100644 outputs/overnight_C/logs/C1_eval.md
+ create mode 100644 outputs/overnight_C/logs/C1_history.json
+ create mode 100644 outputs/overnight_C/logs/C2_eval.csv
+ create mode 100644 outputs/overnight_C/logs/C2_eval.md
+ create mode 100644 outputs/overnight_C/logs/C2_history.json
+ create mode 100644 outputs/overnight_C/logs/C3_eval.csv
+ create mode 100644 outputs/overnight_C/logs/C3_eval.md
+ create mode 100644 outputs/overnight_C/logs/C3_history.json
+ create mode 100644 outputs/overnight_C/logs/nohup.out
+ create mode 100644 outputs/overnight_C/logs/pid.txt
+ create mode 100644 outputs/overnight_C/logs/run.log
+ create mode 100644 scripts/overnight_c_make_report.py
+ create mode 100755 scripts/overnight_c_run_all.sh
+ create mode 100644 scripts/overnight_c_train_power.py
+ create mode 100644 src/losses/joint_power.py
+ create mode 100644 src/models/transformer_with_power.py
+ create mode 100644 src/utils/metrics_per_pair_alpha.py
+0a051c8 overnight-C: PowerHead joint pair+power exploration (C1/C2/C3)
+9de13aa snapshot: pre-overnight-C (PowerHead exploration) @ 2026-06-02
+5265963 overnight-run: warm-start + sic-loss + scaling + ood
+be100b7 snapshot: pre-overnight-run @ 2026-06-02
+[master 2026-06-02 02:03:49] ============================================================
+[master 2026-06-02 02:03:49] Overnight-C run COMPLETE
+[master 2026-06-02 02:03:49]   Report: outputs/overnight_C/comparison_report_C.md
+[master 2026-06-02 02:03:49] ============================================================
