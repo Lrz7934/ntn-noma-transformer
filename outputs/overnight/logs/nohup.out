@@ -151,3 +151,38 @@
 [master 2026-06-02 01:01:44] ------------------------------------------------------------
 [report] saved -> outputs/overnight/comparison_report.md
 [master 2026-06-02 01:01:44] Committing overnight results to git ...
+[main 5265963] overnight-run: warm-start + sic-loss + scaling + ood
+ 29 files changed, 2428 insertions(+)
+ create mode 100644 configs/overnight_sic.yaml
+ create mode 100644 outputs/overnight/comparison_report.md
+ create mode 100644 outputs/overnight/figures/fig_ood_bar.png
+ create mode 100644 outputs/overnight/figures/fig_scaling_latency.png
+ create mode 100644 outputs/overnight/figures/fig_scaling_sumrate.png
+ create mode 100644 outputs/overnight/figures/fig_sic_compare.png
+ create mode 100644 outputs/overnight/figures/fig_warmstart_bar.png
+ create mode 100644 outputs/overnight/figures/sic_training_curve.png
+ create mode 100644 outputs/overnight/logs/nohup.out
+ create mode 100644 outputs/overnight/logs/pid.txt
+ create mode 100644 outputs/overnight/logs/run.log
+ create mode 100644 outputs/overnight/logs/step1_warmstart_eval.csv
+ create mode 100644 outputs/overnight/logs/step1_warmstart_eval.md
+ create mode 100644 outputs/overnight/logs/step2_history.json
+ create mode 100644 outputs/overnight/logs/step2_sic_eval.csv
+ create mode 100644 outputs/overnight/logs/step2_sic_eval.md
+ create mode 100644 outputs/overnight/logs/step3_scaling.csv
+ create mode 100644 outputs/overnight/logs/step3_scaling.md
+ create mode 100644 outputs/overnight/logs/step4_ood.csv
+ create mode 100644 outputs/overnight/logs/step4_ood.md
+ create mode 100644 scripts/overnight_make_report.py
+ create mode 100755 scripts/overnight_run_all.sh
+ create mode 100644 scripts/overnight_step1_warmstart.py
+ create mode 100644 scripts/overnight_step2_train_sic.py
+ create mode 100644 scripts/overnight_step3_scaling.py
+ create mode 100644 scripts/overnight_step4_ood.py
+ create mode 100644 src/losses/constraints_v2.py
+5265963 overnight-run: warm-start + sic-loss + scaling + ood
+be100b7 snapshot: pre-overnight-run @ 2026-06-02
+[master 2026-06-02 01:01:44] ============================================================
+[master 2026-06-02 01:01:44] Overnight run COMPLETE
+[master 2026-06-02 01:01:44]   Report: outputs/overnight/comparison_report.md
+[master 2026-06-02 01:01:44] ============================================================
