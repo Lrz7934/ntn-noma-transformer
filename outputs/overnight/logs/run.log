@@ -1,0 +1,289 @@
+[step1 00:20:54] device = mps
+[step1 00:20:54] rebuilding test set ...
+[step1 00:23:59] test set: 2000 samples
+[step1 00:23:59] loading outputs/checkpoints/demo/last.pt
+[step1 00:23:59]   evaluating Random ...
+[step1 00:23:59]     -> sum_rate=3.785  sic_fail=0.134  ms/sample=0.042  (0.2s)
+[step1 00:23:59]   evaluating Channel-Gap ...
+[step1 00:24:00]     -> sum_rate=3.372  sic_fail=0.048  ms/sample=0.124  (0.3s)
+[step1 00:24:00]   evaluating Local-Search ...
+[step1 00:24:15]     -> sum_rate=4.813  sic_fail=0.003  ms/sample=7.750  (15.6s)
+[step1 00:24:15]   evaluating Transformer (NTN) ...
+[step1 00:24:24]     -> sum_rate=4.357  sic_fail=0.135  ms/sample=4.395  (8.9s)
+[step1 00:24:24]   evaluating Transformer + LS (1 sweep) ...
+[step1 00:24:39]     -> sum_rate=4.777  sic_fail=0.006  ms/sample=7.164  (14.4s)
+[step1 00:24:39]   evaluating Transformer + LS (2 sweeps) ...
+[step1 00:24:59]     -> sum_rate=4.816  sic_fail=0.003  ms/sample=10.212  (20.5s)
+[step1 00:24:59] saved -> outputs/overnight/logs/step1_warmstart_eval.md / .csv
+[step1 00:25:00] saved figure -> outputs/overnight/figures/fig_warmstart_bar.png
+[master 2026-06-02 00:25:11] ============================================================
+[master 2026-06-02 00:25:11] Overnight run START   |   pwd=/Users/ruizhili/Desktop/论文/topic1_NTN
+[master 2026-06-02 00:25:11] ============================================================
+[master 2026-06-02 00:25:11] using caffeinate to prevent sleep
+[master 2026-06-02 00:25:11] ------------------------------------------------------------
+[master 2026-06-02 00:25:11] Step 1: warm-start  ->  scripts/overnight_step1_warmstart.py
+[master 2026-06-02 00:25:11] ------------------------------------------------------------
+[step1 00:25:12] device = mps
+[step1 00:25:12] device = mps
+[step1 00:25:12] rebuilding test set ...
+[step1 00:25:12] rebuilding test set ...
+[step1 00:28:22] test set: 2000 samples
+[step1 00:28:22] test set: 2000 samples
+[step1 00:28:22] loading outputs/checkpoints/demo/last.pt
+[step1 00:28:22] loading outputs/checkpoints/demo/last.pt
+/Users/ruizhili/Desktop/论文/topic1_NTN/src/models/transformer_fixed.py:172: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=c.n_layers)
+[step1 00:28:22]   evaluating Random ...
+[step1 00:28:22]   evaluating Random ...
+[step1 00:28:23]     -> sum_rate=3.785  sic_fail=0.134  ms/sample=0.042  (0.2s)
+[step1 00:28:23]     -> sum_rate=3.785  sic_fail=0.134  ms/sample=0.042  (0.2s)
+[step1 00:28:23]   evaluating Channel-Gap ...
+[step1 00:28:23]   evaluating Channel-Gap ...
+[step1 00:28:23]     -> sum_rate=3.372  sic_fail=0.048  ms/sample=0.122  (0.3s)
+[step1 00:28:23]     -> sum_rate=3.372  sic_fail=0.048  ms/sample=0.122  (0.3s)
+[step1 00:28:23]   evaluating Local-Search ...
+[step1 00:28:23]   evaluating Local-Search ...
+[step1 00:28:38]     -> sum_rate=4.813  sic_fail=0.003  ms/sample=7.703  (15.5s)
+[step1 00:28:38]     -> sum_rate=4.813  sic_fail=0.003  ms/sample=7.703  (15.5s)
+[step1 00:28:38]   evaluating Transformer (NTN) ...
+[step1 00:28:38]   evaluating Transformer (NTN) ...
+[step1 00:28:47]     -> sum_rate=4.357  sic_fail=0.135  ms/sample=4.297  (8.7s)
+[step1 00:28:47]     -> sum_rate=4.357  sic_fail=0.135  ms/sample=4.297  (8.7s)
+[step1 00:28:47]   evaluating Transformer + LS (1 sweep) ...
+[step1 00:28:47]   evaluating Transformer + LS (1 sweep) ...
+[step1 00:29:01]     -> sum_rate=4.777  sic_fail=0.006  ms/sample=7.132  (14.4s)
+[step1 00:29:01]     -> sum_rate=4.777  sic_fail=0.006  ms/sample=7.132  (14.4s)
+[step1 00:29:01]   evaluating Transformer + LS (2 sweeps) ...
+[step1 00:29:01]   evaluating Transformer + LS (2 sweeps) ...
+[step1 00:29:21]     -> sum_rate=4.816  sic_fail=0.003  ms/sample=9.773  (19.6s)
+[step1 00:29:21]     -> sum_rate=4.816  sic_fail=0.003  ms/sample=9.773  (19.6s)
+[step1 00:29:21] saved -> outputs/overnight/logs/step1_warmstart_eval.md / .csv
+[step1 00:29:21] saved -> outputs/overnight/logs/step1_warmstart_eval.md / .csv
+[step1 00:29:21] saved figure -> outputs/overnight/figures/fig_warmstart_bar.png
+[step1 00:29:21] saved figure -> outputs/overnight/figures/fig_warmstart_bar.png
+[master 2026-06-02 00:29:22] Step 1: warm-start DONE in 251s
+[master 2026-06-02 00:29:22] ------------------------------------------------------------
+[master 2026-06-02 00:29:22] Step 2: SIC loss  ->  scripts/overnight_step2_train_sic.py
+[master 2026-06-02 00:29:22] ------------------------------------------------------------
+[step2 00:29:23] device = mps
+[step2 00:29:23] device = mps
+[step2 00:29:23] generating datasets (train/val/test) ...
+[step2 00:29:23] generating datasets (train/val/test) ...
+[step2 00:32:35]   data ready in 191.9s
+[step2 00:32:35]   data ready in 191.9s
+/Users/ruizhili/Desktop/论文/topic1_NTN/src/models/transformer_fixed.py:172: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=c.n_layers)
+[step2 00:32:35] model params = 202,368
+[step2 00:32:35] model params = 202,368
+[step2 00:32:36] starting training ...
+[step2 00:32:36] starting training ...
+[step2 00:32:58]   epoch   5/50  loss=0.5246  bce=0.4508  sic=0.0049  val_sum_rate=3.974  elapsed=22s
+[step2 00:32:58]   epoch   5/50  loss=0.5246  bce=0.4508  sic=0.0049  val_sum_rate=3.974  elapsed=22s
+[step2 00:33:19]   epoch  10/50  loss=0.4874  bce=0.4416  sic=0.0049  val_sum_rate=4.168  elapsed=43s
+[step2 00:33:19]   epoch  10/50  loss=0.4874  bce=0.4416  sic=0.0049  val_sum_rate=4.168  elapsed=43s
+[step2 00:33:41]   epoch  15/50  loss=0.4738  bce=0.4330  sic=0.0049  val_sum_rate=4.363  elapsed=65s
+[step2 00:33:41]   epoch  15/50  loss=0.4738  bce=0.4330  sic=0.0049  val_sum_rate=4.363  elapsed=65s
+[step2 00:34:02]   epoch  20/50  loss=0.4652  bce=0.4250  sic=0.0049  val_sum_rate=4.422  elapsed=86s
+[step2 00:34:02]   epoch  20/50  loss=0.4652  bce=0.4250  sic=0.0049  val_sum_rate=4.422  elapsed=86s
+[step2 00:34:23]   epoch  25/50  loss=0.4533  bce=0.4110  sic=0.0049  val_sum_rate=4.437  elapsed=107s
+[step2 00:34:23]   epoch  25/50  loss=0.4533  bce=0.4110  sic=0.0049  val_sum_rate=4.437  elapsed=107s
+[step2 00:34:45]   epoch  30/50  loss=0.4372  bce=0.3897  sic=0.0050  val_sum_rate=4.491  elapsed=129s
+[step2 00:34:45]   epoch  30/50  loss=0.4372  bce=0.3897  sic=0.0050  val_sum_rate=4.491  elapsed=129s
+[step2 00:35:06]   epoch  35/50  loss=0.4259  bce=0.3759  sic=0.0049  val_sum_rate=4.497  elapsed=150s
+[step2 00:35:06]   epoch  35/50  loss=0.4259  bce=0.3759  sic=0.0049  val_sum_rate=4.497  elapsed=150s
+[step2 00:35:27]   epoch  40/50  loss=0.4161  bce=0.3650  sic=0.0049  val_sum_rate=4.491  elapsed=171s
+[step2 00:35:27]   epoch  40/50  loss=0.4161  bce=0.3650  sic=0.0049  val_sum_rate=4.491  elapsed=171s
+[step2 00:35:48]   epoch  45/50  loss=0.4061  bce=0.3540  sic=0.0049  val_sum_rate=4.494  elapsed=193s
+[step2 00:35:48]   epoch  45/50  loss=0.4061  bce=0.3540  sic=0.0049  val_sum_rate=4.494  elapsed=193s
+[step2 00:36:10]   epoch  50/50  loss=0.3978  bce=0.3455  sic=0.0049  val_sum_rate=4.505  elapsed=214s
+[step2 00:36:10]   epoch  50/50  loss=0.3978  bce=0.3455  sic=0.0049  val_sum_rate=4.505  elapsed=214s
+[step2 00:36:10] saved checkpoint -> outputs/overnight/checkpoints/sic/last.pt
+[step2 00:36:10] saved checkpoint -> outputs/overnight/checkpoints/sic/last.pt
+[step2 00:36:10]   evaluating Random ...
+[step2 00:36:10]   evaluating Random ...
+[step2 00:36:10]     -> sum_rate=3.785  sic_fail=0.134
+[step2 00:36:10]     -> sum_rate=3.785  sic_fail=0.134
+[step2 00:36:10]   evaluating Channel-Gap ...
+[step2 00:36:10]   evaluating Channel-Gap ...
+[step2 00:36:11]     -> sum_rate=3.372  sic_fail=0.048
+[step2 00:36:11]     -> sum_rate=3.372  sic_fail=0.048
+[step2 00:36:11]   evaluating Local-Search ...
+[step2 00:36:11]   evaluating Local-Search ...
+[step2 00:36:27]     -> sum_rate=4.813  sic_fail=0.003
+[step2 00:36:27]     -> sum_rate=4.813  sic_fail=0.003
+[step2 00:36:27]   evaluating Transformer + SIC loss (ours) ...
+[step2 00:36:27]   evaluating Transformer + SIC loss (ours) ...
+[step2 00:36:35]     -> sum_rate=4.364  sic_fail=0.133
+[step2 00:36:35]     -> sum_rate=4.364  sic_fail=0.133
+[step2 00:36:36] saved figures -> sic_training_curve.png, fig_sic_compare.png
+[step2 00:36:36] saved figures -> sic_training_curve.png, fig_sic_compare.png
+[master 2026-06-02 00:36:36] Step 2: SIC loss DONE in 434s
+[master 2026-06-02 00:36:36] ------------------------------------------------------------
+[master 2026-06-02 00:36:36] Step 3: scaling  ->  scripts/overnight_step3_scaling.py
+[master 2026-06-02 00:36:36] ------------------------------------------------------------
+[step3 00:36:38] device = mps
+[step3 00:36:38] device = mps
+[step3 00:36:38] === scale K=8, N=4 ===
+[step3 00:36:38] === scale K=8, N=4 ===
+[step3 00:36:38]   [K=8] generating data (20000/2000/2000) ...
+[step3 00:36:38]   [K=8] generating data (20000/2000/2000) ...
+[step3 00:37:31]   [K=8] data done in 53.4s
+[step3 00:37:31]   [K=8] data done in 53.4s
+/Users/ruizhili/Desktop/论文/topic1_NTN/src/models/transformer_fixed.py:172: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=c.n_layers)
+[step3 00:37:32]   [K=8] training 50 epochs ...
+[step3 00:37:32]   [K=8] training 50 epochs ...
+[step3 00:38:13]     [K=8] epoch 10/50  elapsed=41s
+[step3 00:38:13]     [K=8] epoch 10/50  elapsed=41s
+[step3 00:38:52]     [K=8] epoch 20/50  elapsed=80s
+[step3 00:38:52]     [K=8] epoch 20/50  elapsed=80s
+[step3 00:39:31]     [K=8] epoch 30/50  elapsed=119s
+[step3 00:39:31]     [K=8] epoch 30/50  elapsed=119s
+[step3 00:40:11]     [K=8] epoch 40/50  elapsed=159s
+[step3 00:40:11]     [K=8] epoch 40/50  elapsed=159s
+[step3 00:40:50]     [K=8] epoch 50/50  elapsed=198s
+[step3 00:40:50]     [K=8] epoch 50/50  elapsed=198s
+[step3 00:40:50]   [K=8] eval Random ...
+[step3 00:40:50]   [K=8] eval Random ...
+[step3 00:40:50]     [K=8] Random: sum_rate=3.885  ms/sample=0.032
+[step3 00:40:50]     [K=8] Random: sum_rate=3.885  ms/sample=0.032
+[step3 00:40:50]   [K=8] eval Channel-Gap ...
+[step3 00:40:50]   [K=8] eval Channel-Gap ...
+[step3 00:40:50]     [K=8] Channel-Gap: sum_rate=3.643  ms/sample=0.090
+[step3 00:40:50]     [K=8] Channel-Gap: sum_rate=3.643  ms/sample=0.090
+[step3 00:40:50]   [K=8] eval Local-Search ...
+[step3 00:40:50]   [K=8] eval Local-Search ...
+[step3 00:40:55]     [K=8] Local-Search: sum_rate=4.803  ms/sample=2.072
+[step3 00:40:55]     [K=8] Local-Search: sum_rate=4.803  ms/sample=2.072
+[step3 00:40:55]   [K=8] eval Transformer ...
+[step3 00:40:55]   [K=8] eval Transformer ...
+[step3 00:41:06]     [K=8] Transformer: sum_rate=4.481  ms/sample=5.465
+[step3 00:41:06]     [K=8] Transformer: sum_rate=4.481  ms/sample=5.465
+[step3 00:41:06]   K=8 finished in 268s
+[step3 00:41:06]   K=8 finished in 268s
+[step3 00:41:06] === scale K=12, N=6 ===
+[step3 00:41:06] === scale K=12, N=6 ===
+[step3 00:41:06]   [K=12] generating data (20000/2000/2000) ...
+[step3 00:41:06]   [K=12] generating data (20000/2000/2000) ...
+[step3 00:44:20]   [K=12] data done in 194.7s
+[step3 00:44:20]   [K=12] data done in 194.7s
+/Users/ruizhili/Desktop/论文/topic1_NTN/src/models/transformer_fixed.py:172: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=c.n_layers)
+[step3 00:44:21]   [K=12] training 50 epochs ...
+[step3 00:44:21]   [K=12] training 50 epochs ...
+[step3 00:45:00]     [K=12] epoch 10/50  elapsed=39s
+[step3 00:45:00]     [K=12] epoch 10/50  elapsed=39s
+[step3 00:45:39]     [K=12] epoch 20/50  elapsed=78s
+[step3 00:45:39]     [K=12] epoch 20/50  elapsed=78s
+[step3 00:46:18]     [K=12] epoch 30/50  elapsed=118s
+[step3 00:46:18]     [K=12] epoch 30/50  elapsed=118s
+[step3 00:46:57]     [K=12] epoch 40/50  elapsed=157s
+[step3 00:46:57]     [K=12] epoch 40/50  elapsed=157s
+[step3 00:47:37]     [K=12] epoch 50/50  elapsed=196s
+[step3 00:47:37]     [K=12] epoch 50/50  elapsed=196s
+[step3 00:47:37]   [K=12] eval Random ...
+[step3 00:47:37]   [K=12] eval Random ...
+[step3 00:47:37]     [K=12] Random: sum_rate=3.785  ms/sample=0.043
+[step3 00:47:37]     [K=12] Random: sum_rate=3.785  ms/sample=0.043
+[step3 00:47:37]   [K=12] eval Channel-Gap ...
+[step3 00:47:37]   [K=12] eval Channel-Gap ...
+[step3 00:47:37]     [K=12] Channel-Gap: sum_rate=3.372  ms/sample=0.124
+[step3 00:47:37]     [K=12] Channel-Gap: sum_rate=3.372  ms/sample=0.124
+[step3 00:47:37]   [K=12] eval Local-Search ...
+[step3 00:47:37]   [K=12] eval Local-Search ...
+[step3 00:47:53]     [K=12] Local-Search: sum_rate=4.813  ms/sample=7.826
+[step3 00:47:53]     [K=12] Local-Search: sum_rate=4.813  ms/sample=7.826
+[step3 00:47:53]   [K=12] eval Transformer ...
+[step3 00:47:53]   [K=12] eval Transformer ...
+[step3 00:48:03]     [K=12] Transformer: sum_rate=4.349  ms/sample=5.076
+[step3 00:48:03]     [K=12] Transformer: sum_rate=4.349  ms/sample=5.076
+[step3 00:48:03]   K=12 finished in 418s
+[step3 00:48:03]   K=12 finished in 418s
+[step3 00:48:03] === scale K=16, N=8 ===
+[step3 00:48:03] === scale K=16, N=8 ===
+[step3 00:48:03]   [K=16] generating data (20000/2000/2000) ...
+[step3 00:48:03]   [K=16] generating data (20000/2000/2000) ...
+[step3 00:56:18]   [K=16] data done in 494.6s
+[step3 00:56:18]   [K=16] data done in 494.6s
+[step3 00:56:18]   [K=16] training 50 epochs ...
+[step3 00:56:18]   [K=16] training 50 epochs ...
+[step3 00:57:00]     [K=16] epoch 10/50  elapsed=42s
+[step3 00:57:00]     [K=16] epoch 10/50  elapsed=42s
+[step3 00:57:44]     [K=16] epoch 20/50  elapsed=86s
+[step3 00:57:44]     [K=16] epoch 20/50  elapsed=86s
+[step3 00:58:26]     [K=16] epoch 30/50  elapsed=128s
+[step3 00:58:26]     [K=16] epoch 30/50  elapsed=128s
+[step3 00:59:08]     [K=16] epoch 40/50  elapsed=170s
+[step3 00:59:08]     [K=16] epoch 40/50  elapsed=170s
+[step3 00:59:50]     [K=16] epoch 50/50  elapsed=212s
+[step3 00:59:50]     [K=16] epoch 50/50  elapsed=212s
+[step3 00:59:50]   [K=16] eval Random ...
+[step3 00:59:50]   [K=16] eval Random ...
+[step3 00:59:50]     [K=16] Random: sum_rate=3.929  ms/sample=0.055
+[step3 00:59:50]     [K=16] Random: sum_rate=3.929  ms/sample=0.055
+[step3 00:59:50]   [K=16] eval Channel-Gap ...
+[step3 00:59:50]   [K=16] eval Channel-Gap ...
+[step3 00:59:50]     [K=16] Channel-Gap: sum_rate=3.405  ms/sample=0.163
+[step3 00:59:50]     [K=16] Channel-Gap: sum_rate=3.405  ms/sample=0.163
+[step3 00:59:50]   [K=16] eval Local-Search ...
+[step3 00:59:50]   [K=16] eval Local-Search ...
+[step3 01:00:32]     [K=16] Local-Search: sum_rate=5.101  ms/sample=20.558
+[step3 01:00:32]     [K=16] Local-Search: sum_rate=5.101  ms/sample=20.558
+[step3 01:00:32]   [K=16] eval Transformer ...
+[step3 01:00:32]   [K=16] eval Transformer ...
+[step3 01:00:43]     [K=16] Transformer: sum_rate=4.532  ms/sample=5.558
+[step3 01:00:43]     [K=16] Transformer: sum_rate=4.532  ms/sample=5.558
+[step3 01:00:43]   K=16 finished in 760s
+[step3 01:00:43]   K=16 finished in 760s
+[step3 01:00:43] saved -> step3_scaling.csv / step3_scaling.md
+[step3 01:00:43] saved -> step3_scaling.csv / step3_scaling.md
+[step3 01:00:43] saved figures -> fig_scaling_sumrate.png / fig_scaling_latency.png
+[step3 01:00:43] saved figures -> fig_scaling_sumrate.png / fig_scaling_latency.png
+[master 2026-06-02 01:00:44] Step 3: scaling DONE in 1448s
+[master 2026-06-02 01:00:44] ------------------------------------------------------------
+[master 2026-06-02 01:00:44] Step 4: OOD  ->  scripts/overnight_step4_ood.py
+[master 2026-06-02 01:00:44] ------------------------------------------------------------
+[step4 01:00:45] using checkpoint: outputs/overnight/checkpoints/sic/last.pt
+[step4 01:00:45] using checkpoint: outputs/overnight/checkpoints/sic/last.pt
+/Users/ruizhili/Desktop/论文/topic1_NTN/src/models/transformer_fixed.py:172: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=c.n_layers)
+[step4 01:00:45] === distribution: ID (0.4/0.3/0.3) ===
+[step4 01:00:45] === distribution: ID (0.4/0.3/0.3) ===
+[step4 01:00:45]   generating 1000 test samples ...
+[step4 01:00:45]   generating 1000 test samples ...
+[step4 01:00:53]     Channel-Gap: sum_rate=3.410  sic_fail=0.048
+[step4 01:00:53]     Channel-Gap: sum_rate=3.410  sic_fail=0.048
+[step4 01:01:01]     Local-Search: sum_rate=4.848  sic_fail=0.004
+[step4 01:01:01]     Local-Search: sum_rate=4.848  sic_fail=0.004
+[step4 01:01:05]     Transformer: sum_rate=4.444  sic_fail=0.135
+[step4 01:01:05]     Transformer: sum_rate=4.444  sic_fail=0.135
+[step4 01:01:05] === distribution: OOD SatHeavy (0.7/0.2/0.1) ===
+[step4 01:01:05] === distribution: OOD SatHeavy (0.7/0.2/0.1) ===
+[step4 01:01:05]   generating 1000 test samples ...
+[step4 01:01:05]   generating 1000 test samples ...
+[step4 01:01:13]     Channel-Gap: sum_rate=1.538  sic_fail=0.049
+[step4 01:01:13]     Channel-Gap: sum_rate=1.538  sic_fail=0.049
+[step4 01:01:20]     Local-Search: sum_rate=1.852  sic_fail=0.003
+[step4 01:01:20]     Local-Search: sum_rate=1.852  sic_fail=0.003
+[step4 01:01:24]     Transformer: sum_rate=1.728  sic_fail=0.189
+[step4 01:01:24]     Transformer: sum_rate=1.728  sic_fail=0.189
+[step4 01:01:24] === distribution: OOD UAVHeavy (0.1/0.1/0.8) ===
+[step4 01:01:24] === distribution: OOD UAVHeavy (0.1/0.1/0.8) ===
+[step4 01:01:24]   generating 1000 test samples ...
+[step4 01:01:24]   generating 1000 test samples ...
+[step4 01:01:32]     Channel-Gap: sum_rate=7.902  sic_fail=0.035
+[step4 01:01:32]     Channel-Gap: sum_rate=7.902  sic_fail=0.035
+[step4 01:01:40]     Local-Search: sum_rate=11.058  sic_fail=0.000
+[step4 01:01:40]     Local-Search: sum_rate=11.058  sic_fail=0.000
+[step4 01:01:44]     Transformer: sum_rate=9.580  sic_fail=0.060
+[step4 01:01:44]     Transformer: sum_rate=9.580  sic_fail=0.060
+[step4 01:01:44] saved -> step4_ood.csv / step4_ood.md
+[step4 01:01:44] saved -> step4_ood.csv / step4_ood.md
+[step4 01:01:44] saved figure -> fig_ood_bar.png
+[step4 01:01:44] saved figure -> fig_ood_bar.png
+[master 2026-06-02 01:01:44] Step 4: OOD DONE in 60s
+[master 2026-06-02 01:01:44] ------------------------------------------------------------
+[master 2026-06-02 01:01:44] Generating final report ...
+[master 2026-06-02 01:01:44] ------------------------------------------------------------
+[report] saved -> outputs/overnight/comparison_report.md
+[master 2026-06-02 01:01:44] Committing overnight results to git ...

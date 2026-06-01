@@ -203,3 +203,39 @@ def random_pairing(
     pairs = _init_random(G, cfg, rng)
     rate, _ = assignment_sum_rate(G, pairs, cfg)
     return pairs, rate
+
+
+# ---------------------------------------------------------------------------
+# Warm-start variant (added by overnight run, 2026-06-02)
+# ---------------------------------------------------------------------------
+
+def local_search_from_warmstart(
+    G: np.ndarray,
+    init_pairs: np.ndarray,
+    noma_cfg: Optional[NomaConfig] = None,
+    max_passes: int = 2,
+) -> tuple[np.ndarray, float]:
+    """Run local-search refinement starting from a user-supplied initial pairing.
+
+    Used by the Transformer -> LS warm-start pipeline: the Transformer's greedy
+    projection produces ``init_pairs``, and we apply at most ``max_passes`` swap
+    sweeps to polish it. Existing ``local_search_pairing`` (channel-gap init)
+    is NOT modified; this is a separate entry point.
+
+    Returns (refined_pairs, sum_rate).
+    """
+    cfg = noma_cfg or NomaConfig()
+    pairs = np.asarray(init_pairs, dtype=np.int64).copy()
+    # Make sure ordering within each subcarrier respects strong>=weak on the
+    # current G; the swap loop assumes this invariant.
+    K, N = G.shape
+    for n in range(N):
+        i, j = pairs[n]
+        if i >= 0 and j >= 0 and G[i, n] < G[j, n]:
+            pairs[n] = (j, i)
+    rate, _ = assignment_sum_rate(G, pairs, cfg)
+    for _ in range(max_passes):
+        pairs, rate, improved = _try_improve(G, pairs, cfg)
+        if not improved:
+            break
+    return pairs, rate
