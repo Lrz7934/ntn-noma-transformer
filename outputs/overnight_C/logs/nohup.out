@@ -1,0 +1,81 @@
+[master 2026-06-02 01:30:02] ============================================================
+[master 2026-06-02 01:30:02] Overnight-C run START   |   pwd=/Users/ruizhili/Desktop/论文/topic1_NTN
+[master 2026-06-02 01:30:02] Strategy: 3 PowerHead variants (C1 conservative, C2 standard, C3 aggressive)
+[master 2026-06-02 01:30:02] ============================================================
+[master 2026-06-02 01:30:02] ------------------------------------------------------------
+[master 2026-06-02 01:30:02] C1  start
+[master 2026-06-02 01:30:02] ------------------------------------------------------------
+[C1 01:30:04] device=mps
+[C1 01:30:04] generating train/val/test ...
+[C1 01:34:25]   data ready in 260.6s
+/Users/ruizhili/Desktop/论文/topic1_NTN/src/models/transformer_with_power.py:109: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=c.n_layers)
+[C1 01:34:25] model params = 211,073
+[C1 01:34:26] start training (loss_cfg=JointPowerLossConfig(lambda_sr=0.2, lambda_bce=1.0, lambda_col=10.0, lambda_row=5.0, lambda_sic=0.0, min_gain_gap=1.5, Pt=1.0)) ...
+[C1 01:35:04]   epoch   5/50  loss=-0.4389  sr_train=4.985  sr_val=4.303  alpha=(0.500,0.000)  t=38s
+[C1 01:35:40]   epoch  10/50  loss=-0.4882  sr_train=5.040  sr_val=4.592  alpha=(0.500,0.000)  t=74s
+[C1 01:36:17]   epoch  15/50  loss=-0.5131  sr_train=5.101  sr_val=4.729  alpha=(0.500,0.000)  t=111s
+[C1 01:36:53]   epoch  20/50  loss=-0.5445  sr_train=5.177  sr_val=4.817  alpha=(0.500,0.000)  t=147s
+[C1 01:37:30]   epoch  25/50  loss=-0.5757  sr_train=5.252  sr_val=4.899  alpha=(0.500,0.000)  t=184s
+[C1 01:38:06]   epoch  30/50  loss=-0.5969  sr_train=5.314  sr_val=4.958  alpha=(0.500,0.000)  t=220s
+[C1 01:38:42]   epoch  35/50  loss=-0.6159  sr_train=5.382  sr_val=5.011  alpha=(0.500,0.000)  t=256s
+[C1 01:39:18]   epoch  40/50  loss=-0.6355  sr_train=5.461  sr_val=5.060  alpha=(0.500,0.000)  t=292s
+[C1 01:39:55]   epoch  45/50  loss=-0.6535  sr_train=5.544  sr_val=5.071  alpha=(0.500,0.000)  t=329s
+[C1 01:40:30]   epoch  50/50  loss=-0.6694  sr_train=5.622  sr_val=5.071  alpha=(0.500,0.000)  t=364s
+[C1 01:40:30] saved ckpt -> outputs/overnight_C/checkpoints/C1/last.pt
+[C1 01:41:27] saved eval -> outputs/overnight_C/logs/C1_eval.md / .csv
+[C1 01:41:28] DONE in 422s
+[master 2026-06-02 01:41:28] C1 DONE in 686s
+[master 2026-06-02 01:41:28] ------------------------------------------------------------
+[master 2026-06-02 01:41:28] C2  start
+[master 2026-06-02 01:41:28] ------------------------------------------------------------
+[C2 01:41:30] device=mps
+[C2 01:41:30] generating train/val/test ...
+[C2 01:45:49]   data ready in 259.1s
+/Users/ruizhili/Desktop/论文/topic1_NTN/src/models/transformer_with_power.py:109: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=c.n_layers)
+[C2 01:45:49] model params = 211,073
+[C2 01:45:50] start training (loss_cfg=JointPowerLossConfig(lambda_sr=1.0, lambda_bce=0.5, lambda_col=10.0, lambda_row=5.0, lambda_sic=0.0, min_gain_gap=1.5, Pt=1.0)) ...
+[C2 01:46:27]   epoch   5/50  loss=-6.3692  sr_train=8.029  sr_val=4.294  alpha=(0.500,0.000)  t=36s
+[C2 01:47:02]   epoch  10/50  loss=-6.5444  sr_train=8.339  sr_val=4.317  alpha=(0.500,0.000)  t=72s
+[C2 01:47:38]   epoch  15/50  loss=-6.6671  sr_train=8.695  sr_val=4.607  alpha=(0.500,0.000)  t=108s
+[C2 01:48:14]   epoch  20/50  loss=-6.7962  sr_train=8.938  sr_val=4.884  alpha=(0.500,0.000)  t=144s
+[C2 01:48:50]   epoch  25/50  loss=-6.8878  sr_train=9.060  sr_val=4.986  alpha=(0.500,0.000)  t=180s
+[C2 01:49:26]   epoch  30/50  loss=-6.9603  sr_train=9.180  sr_val=5.049  alpha=(0.500,0.000)  t=216s
+[C2 01:50:03]   epoch  35/50  loss=-7.0230  sr_train=9.293  sr_val=5.076  alpha=(0.500,0.000)  t=252s
+[C2 01:50:39]   epoch  40/50  loss=-7.0596  sr_train=9.328  sr_val=5.080  alpha=(0.500,0.000)  t=288s
+[C2 01:51:16]   epoch  45/50  loss=-7.0883  sr_train=9.344  sr_val=5.079  alpha=(0.500,0.000)  t=325s
+[C2 01:51:52]   epoch  50/50  loss=-7.1096  sr_train=9.357  sr_val=5.093  alpha=(0.500,0.000)  t=361s
+[C2 01:51:52] saved ckpt -> outputs/overnight_C/checkpoints/C2/last.pt
+[C2 01:52:50] saved eval -> outputs/overnight_C/logs/C2_eval.md / .csv
+[C2 01:52:50] DONE in 420s
+[master 2026-06-02 01:52:51] C2 DONE in 683s
+[master 2026-06-02 01:52:51] ------------------------------------------------------------
+[master 2026-06-02 01:52:51] C3  start
+[master 2026-06-02 01:52:51] ------------------------------------------------------------
+[C3 01:52:53] device=mps
+[C3 01:52:53] generating train/val/test ...
+[C3 01:57:17]   data ready in 263.7s
+/Users/ruizhili/Desktop/论文/topic1_NTN/src/models/transformer_with_power.py:109: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=c.n_layers)
+[C3 01:57:17] model params = 211,073
+[C3 01:57:18] start training (loss_cfg=JointPowerLossConfig(lambda_sr=1.0, lambda_bce=0.5, lambda_col=10.0, lambda_row=5.0, lambda_sic=50.0, min_gain_gap=1.5, Pt=1.0)) ...
+[C3 01:57:52]   epoch   5/50  loss=-6.2814  sr_train=8.150  sr_val=4.295  alpha=(0.500,0.000)  t=34s
+[C3 01:58:25]   epoch  10/50  loss=-6.4872  sr_train=8.686  sr_val=4.455  alpha=(0.500,0.000)  t=67s
+[C3 01:58:58]   epoch  15/50  loss=-6.6459  sr_train=9.037  sr_val=4.799  alpha=(0.500,0.000)  t=100s
+[C3 01:59:31]   epoch  20/50  loss=-6.7721  sr_train=9.220  sr_val=4.968  alpha=(0.500,0.000)  t=133s
+[C3 02:00:04]   epoch  25/50  loss=-6.8700  sr_train=9.299  sr_val=5.030  alpha=(0.500,0.000)  t=166s
+[C3 02:00:37]   epoch  30/50  loss=-6.9302  sr_train=9.348  sr_val=5.049  alpha=(0.500,0.000)  t=199s
+[C3 02:01:10]   epoch  35/50  loss=-6.9692  sr_train=9.364  sr_val=5.076  alpha=(0.500,0.000)  t=232s
+[C3 02:01:43]   epoch  40/50  loss=-7.0009  sr_train=9.385  sr_val=5.077  alpha=(0.500,0.000)  t=265s
+[C3 02:02:18]   epoch  45/50  loss=-7.0255  sr_train=9.403  sr_val=5.087  alpha=(0.500,0.000)  t=300s
+[C3 02:02:52]   epoch  50/50  loss=-7.0470  sr_train=9.410  sr_val=5.093  alpha=(0.500,0.000)  t=334s
+[C3 02:02:52] saved ckpt -> outputs/overnight_C/checkpoints/C3/last.pt
+[C3 02:03:48] saved eval -> outputs/overnight_C/logs/C3_eval.md / .csv
+[C3 02:03:48] DONE in 390s
+[master 2026-06-02 02:03:49] C3 DONE in 658s
+[master 2026-06-02 02:03:49] ------------------------------------------------------------
+[master 2026-06-02 02:03:49] Generating final report ...
+[master 2026-06-02 02:03:49] ------------------------------------------------------------
+[report] saved -> outputs/overnight_C/comparison_report_C.md
+[master 2026-06-02 02:03:49] Committing overnight-C results to git ...
