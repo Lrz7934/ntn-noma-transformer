@@ -1,0 +1,39 @@
+name: demo
+
+scenario:
+  K: 12
+  N: 6
+  channel: ntn_mix          # rician | sg | su | ug | ntn_mix
+
+data:
+  n_train: 20000
+  n_val:   2000
+  n_test:  2000
+  seed:    42
+  label_max_passes: 4
+
+model:
+  d_model: 64
+  n_layers: 4
+  n_heads: 4
+  dim_feedforward: 256
+  dropout: 0.1
+  use_ntn_token: true
+
+loss:
+  lambda_col: 10.0
+  lambda_row: 5.0
+
+train:
+  batch_size: 64
+  epochs: 50
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  device: mps               # mps | cuda | cpu | auto
+  log_every: 50             # log loss every N steps
+  eval_every_epochs: 5      # full validation every N epochs
+  out_dir: outputs/checkpoints/demo
+
+eval:
+  metrics_dir: outputs/logs/demo
+  figures_dir: outputs/figures

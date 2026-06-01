@@ -1,0 +1,507 @@
+
+===== Page 1 =====
+Transformer-Driven Resource Allocation for
+Enhanced Multi-Carrier NOMA Downlink
+Liang (Leon) Dong
+Department of Electrical and Computer Engineering, Baylor University
+Waco, Texas 76798, USA. Email: liang dong@baylor.edu
+Abstract—This paper presents a transformer-driven resource of matching theory extends to subchannel scheduling, task
+allocationstrategytooptimizechannelassignmentandpoweral- assignment, and power allocation in both OMA and NOMA-
+locationinmulti-carriernon-orthogonalmultipleaccess(NOMA)
+based mobile edge computing (MEC) systems through a low-
+downlink systems, aiming to maximize the sum data rate. Our
+complexity algorithm [7]. Moreover, the exploration of op-
+approachconfiguresthesystemtosupporttwousersperchannel.
+We employ an attention-based deep learning model, specifically portunisticmulti-channel(MC)-NOMAschedulingalgorithms
+anencoder-onlytransformer,toprocessthechannel-gain-to-noise addresses dynamic resource scheduling over fading channels,
+ratio matrix and derive the optimal channel-assignment matrix. dissectingtheproblemintosubproblemsforeachtimeslot[8].
+The transformer model includes a tailored loss function that
+The integration of artificial intelligence (AI) into wireless
+addresses the requirements of the output channel-assignment
+communication marks an advancement in the field. Deep
+matrix, precisely steering the optimization to meet the system
+demands. Simulation results demonstrate the superior perfor- reinforcement learning has demonstrated its efficacy in en-
+mance of our method, confirming its effectiveness in enhancing hancing NOMA systems, such as in facilitating resource
+wireless communication optimization through the integration of allocations in multi-carrier NOMA architectures [9] and in
+deep learning techniques. multi-band and hybrid OMA-NOMA wireless networks [10],
+IndexTerms—Multi-carrierNOMA,resourceallocation,chan-
+and in optimizing task offloading decisions and resource
+nel assignment, power allocation, transformer, deep learning.
+allocations in NOMA and MEC systems [11]. Despite these
+advancements, traditional reinforcement learning models are
+I. INTRODUCTION
+typicallyconstrainedtofixedchannelconditions,limitingtheir
+In the evolving world of wireless communications, non- adaptability to dynamic environments.
+orthogonal multiple access (NOMA) stands out, promising To overcome this limitation, our research introduces a
+enhanced throughput and connectivity for future networks. transformer-centric approach to resource allocation in multi-
+NOMA multiplexes users on a single channel, utilizing su- carrier NOMA downlink systems. Our transformer, trained
+perposition coding at the transmitter and successive interfer- across various channel conditions, dynamically adapts and
+ence cancellation at the receiver. Such a mechanism, though optimizeschannelassignments.DesignedforpracticalNOMA
+promising, opens up challenges in resource allocation, which systems that accommodate two users per channel, our method
+involves power and channel assignment to users to ensure employs an advanced attention-driven deep learning frame-
+optimal system performance. work based on an encoder-only transformer. This transformer
+Optimal resource allocation in NOMA systems aims to model processes the channel-gain-to-noise ratio matrix to
+maximize the sum data rate, taking into account user quality- deriveinsightsintochannelassignmentandemploysacustom
+of-service and fairness. For the downlink of a multi-carrier loss function specifically tailored to the requirements of chan-
+NOMA system, a three-step resource allocation framework nelassignment.Empiricalsimulationsvalidateourmodel’sef-
+has been proposed to navigate the complexities of sum data fectiveness, showcasing advancements in optimizing wireless
+rate maximization [1]. The subchannel assignment in down- communications with our transformer-based approach.
+link NOMA can be articulated as a many-to-many two-sided
+user-subchannel matching game [2]. A dual-user per channel
+II. POWERALLOCATIONANDCHANNELASSIGNMENTTO
+strategy is adopted [3], which analytically defines the optimal
+ENHANCENOMADOWNLINK
+power allocation with a predetermined channel assignment, NOMA is a radio access technology in wireless networks,
+followed by leveraging a matching algorithm for refined facilitating a highly efficient spectrum utilization to meet
+channel assignment. For the uplink, strategies like many-to- the demands of 5G/6G use cases. This technology leverages
+many matching models address the subchannel-user mapping power-domain multiplexing to enable multiple users to share
+challenge, incorporating waterfilling and geometric program- time, frequency, and spatial resources concurrently.
+ming for efficient power allocation [4]. The application of We focus our attention on a downlink multi-carrier NOMA
+many-to-one two-sided matching theory enhances NOMA in system that encompasses N users and K channels, with each
+device-to-device (D2D) communication schemes [5], while channel providing a bandwidth of B. In this setup, the base
+pairing algorithms facilitate joint D2D group associations and station undertakes the task of allocating a power of p for
+n,k
+channel assignments in uplink NOMA networks [6]. The role the transmission of signals designated for the n-th user on
+979-8-3503-0358-2/24/$31.00 ©2024 IEEE
+76507501.4202.06275CNCW/9011.01
+:IOD
+|
+EEEI
+4202©
+00.13$/42/2-8530-3053-8-979
+|
+)CNCW(
+ecnerefnoC
+gnikrowteN
+dna
+snoitacinummoC
+sseleriW
+EEEI
+4202
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on November 25,2025 at 11:16:25 UTC from IEEE Xplore. Restrictions apply.
+===== Page 2 =====
+Here,
+• R n m , i k n is the minimum data rate requirement for the user,
+• P T is the total power budget at the base station,
+• g = {g 1,1 ,g 2,1 ,g 1,2 ,g 2,2 ,...,g 1,K ,g 2,K } denotes the
+CNRs with each channel being assigned to precisely two
+users,
+• p = {p 1,1 ,p 2,1 ,p 1,2 ,p 2,2 ,...,p 1,K ,p 2,K } denotes the
+set of power allocations for the transmitted signals.
+A. Optimal Power Allocation
+Giventhechannelassignmentandconsequentlythesetgof
+CNRs, we can derive the optimal power allocation following
+Fig.1. AMulti-carrierNOMADownlinkSystem.Thissystemadherestoa
+user-channelallocationprotocolwhereineachfrequencychannelisassigned theapproachdetailedinreference[3].DefineA n,k =2R n mi , n k /B
+totwousers,maintainingauser-channelratioof2(i.e.,N =2K). and let it satisfy A ≥ 2. Under a given g, the solution to
+2,k
+the optimization problem (3) can be expressed as
+the k-th channel. It allows for the multiplexing of signals p = g 2,k q k −A 2,k +1 , (4)
+corresponding to various users on a single channel (Fig. 1). 1,k A g
+2,k 2,k
+Upon reception of the signals, the user’s decoder imple- p =q −p , (5)
+2,k k 1,k
+ments the Successive Interference Cancellation (SIC) tech-
+nique to reconstruct the signals. This technique is predicated where k ∈ {1,...,K} and the optimal power budget on the
+ontheefficientdecodingofstrongersignalswhiletreatingthe k-th channel q k is determined by
+weaker ones as interference, operating under the assumption (cid:20) B A A 1 (cid:21)∞
+of flawless decoding and interference cancellation processes. q k = λ − g 2,k + g 2,k − g , (6)
+NotwithstandingtheproficiencyoftheSICtechnique,itcomes 1,k 2,k 2,k γk
+withitssetofchallenges,includingheightenedhardwarecom- where the lower limit γ k is defined as
+plexity and processing delays. We adopt a practical approach
+A (A −1) A −1
+toamelioratetheseconcerns,cappingtheuser-channelratioat γ k = 2,k g 1,k + 2 g ,k . (7)
+two (N =2K), a decision grounded in empirical research. 1,k 2,k
+In the scenario where signals are being transmitted to two q k doesnotfallbelowthethresholdγ k tomaintainthequality
+usersthroughthek-thchannel,wedefinethechannel-gain-to- of service. The parameter λ is determined using a waterfilling
+noise ratios (CNRs) as g 1,k and g 2,k . Following the NOMA algorithm to satisfy the condition
+(cid:80)K
+k=1 q k =P T .
+downlink protocol, we assume that g ≥ g and allocate Having established the framework for optimal power allo-
+1,k 2,k
+more power to signals to the user with the lower CNR, cation, the next critical aspect is the channel assignment.
+meaning p ≤ p . This allocation strategy allows users to
+1,k 2,k B. Channel Assignment Problem
+decode and cancel signals with higher power allocation while
+treating signals with lower power allocation as interference. The channel assignment problem focuses on how to op-
+With the application of the SIC technique at the receiver end, timally assign exactly two distinct users to each of the K
+the data rates for the two users are give by channels to maximize the sum data rate. The assignment is
+based on the N ×K CNR matrix represented as
+R =Blog (1+p g ), (1)
+1,k 2 1,k 1,k  g g g ··· g 
+(cid:18) p g (cid:19) (1),1 (1),2 (1),3 (1),K
+R 2,k =Blog 2 1+ 1+ 2 p ,k 2 g ,k . (2)   g (2),1 g (2),2 g (2),3 ··· g (2),K 
+1,k 2,k G=g (3),1 g (3),2 g (3),3 ··· g (3),K, (8)
+Given a fixed power budget, we aim to maximize the sum  
+
+. .
+.
+. .
+.
+. .
+.
+... . .
+.
+ 
+
+data rate by optimizing the power allocation and channel
+g g g ··· g
+(N),1 (N),2 (N),3 (N),K
+assignmentforthedownlinkcommunicationtoN usersacross
+K channels. The optimization problem can be formulated as whereeachentryg (n),k denotestheCNRforusernonchannel
+k.
+K
+(cid:88) Upon assignment of a channel k to two users i and
+maximize R = [R +R ]
+g,p sum 1,k 2,k j, we define g 1,k and g 2,k such that g 1,k = g (i),k and
+k=1
+g = g , with the assumption g ≥ g . This
+subject to R ≥Rmin, n∈{1,2}, ∀k ∈{1,...,K}, 2,k (j),k (i),k (j),k
+n,k n,k leads to the formation of the selected CNR set g =
+(cid:88) K {g 1,1 ,g 2,1 ,g 1,2 ,g 2,2 ,...,g 1,K ,g 2,K }. Given the CNR set g
+(p +p )≤P ,
+1,k 2,k T for a specific channel assignment strategy, we can then derive
+k=1 the optimal power allocation using the previously outlined
+0≤p ≤p , ∀k ∈{1,...,K}. (3)
+1,k 2,k waterfilling algorithm solution to achieve the maximum sum
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on November 25,2025 at 11:16:25 UTC from IEEE Xplore. Restrictions apply.
+===== Page 3 =====
+Fig. 2. CNR Matrix and Optimal Channel Assignments. The displayed Fig.3. Thehistogramillustratesthedistributionofthesumdatarate(Rsum)
+matrix visualizes the CNR values for different user-channel pairs with a withnormalizedprobabilitiesonthey-axis.Thepeakvalueinthedistribution,
+grayscale colormap; higher CNR values correspond to darker shades. The indicated by the red dashed vertical line, represents the maximum sum data
+red overlay indicates the pairs selected in the optimal channel assignment rateundertheoptimalchannelassignment.
+solution,representingthepairsthatcontributetothemaximumsumdatarate.
+ThisoptimalassignmentisderivedconsideringboththeCNRvaluesandthe
+additionalconstraintsofthesystem. selection matrix S is presented as follows, corresponding to
+the optimal channel assignments marked in red in Fig. 2:
+data rate. The immediate task is to determine the channel  0 0 0 1 0 N×K
+assignmentthatmaximizesthesumdatarateacrossallfeasible 1 0 0 0 0
+assignments.  0 1 0 0 0  
+ 
+1 0 0 0 0
+ 
+III. UTILIZINGENCODER-ONLYTRANSFORMERSIN 0 0 0 0 1
+S=  .
+CHANNELASSIGNMENT 0 0 1 0 0
+ 
+0 0 0 1 0
+The task of power allocation and channel assignment for  0 1 0 0 0  
+NOMA transmission embodies a substantial computational  0 0 1 0 0  
+challengeduetotheunderlyingcomplexityoftheoptimization 0 0 0 0 1
+problem. Given the N ×K CNR matrix G, our objective is
+to construct a binary channel-selection matrix S sharing the Employing a Transformer architecture [12] presents a solu-
+tionadeptathandlingthechallengesinherenttotheoptimiza-
+same dimensions. This matrix serves to delineate the optimal
+tion problem. This choice leverages the unique capabilities of
+user-channelpairs,markingchosenpairswithentriesof1and
+the transformer in interpreting sequential data to analyze the
+leaving unselected pairs denoted by 0.
+N × K CNR matrix G and generate the optimal channel-
+A defining characteristic of the matrix S is its sparsity; it
+selection matrix S. That is,
+contains exactly one entry of 1 in each row and precisely
+two entries of 1 in each column, with the remaining entries
+S=Transformer(G). (9)
+being0.Thisbinarymatrixcanbeformulatedthroughtherow
+permutationsoftheconcatenatedidentitymatrix[I(K);I(K)]. Thetransformeroperatesbytreatingtheinputasasequence
+Suchanapproach,however,engendersasubstantialnumber of data points, wherein each element is comprehended in its
+ofpotentialconfigurations,amountingtoN!possiblematrices. context, encapsulating not only its intrinsic value but also its
+The sizable number of permutation options showcases the positional information. In the context of this task, the real-
+burden of exhaustive search; for instance, a setting with valued sequence derived from the matrix G incorporates not
+K =6 and N =12 yields as many as 479,001,600 potential merely the CNR values but also their corresponding row and
+matrices. In Fig. 2, a CNR matrix with K = 5 is depicted, column positions, facilitating a detailed understanding of the
+whereintheoptimalchannelassignmentsobtainedthroughex- inter-channel relationship.
+haustive search are marked in red. Fig. 3 presents a histogram One of the defining features of the transformer is its
+illustratingthedistributionofthesumdatarate,pinpointingthe attention mechanism, which allows the model to weigh the
+peak value achieved with the optimal channel assignment and influence of each input element when computing the output
+corresponding power allocation. In this example, the channel- sequence. This feature stands as particularly beneficial in this
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on November 25,2025 at 11:16:25 UTC from IEEE Xplore. Restrictions apply.
+===== Page 4 =====
+scenario, enabling the system to recognize and prioritize the The objective is to develop a function that effectively maps
+most pertinent user-channel pairings in a vastly extensive an N×K input matrix to an N×K output matrix, capturing
+search space. inherentpatternswithintheinput.Theuseoftheencoderalone
+In constructing S, the transformer essentially carries out is advantageous, as it adeptly learns the interrelationships
+a translation task, converting a real-valued sequence into a among various input segments, thereby negating the need for
+binary one, thereby naturally delineating optimal selections a decoder. It comprehensively interprets the input, analyzing
+through a learned understanding of the complex relationships the CNR matrix to uncover complex dynamics in G.
+and dynamics harbored in the CNR matrix. The employment Central to the transformer’s efficacy is the self-attention
+of the transformer architecture, renowned for its efficacy mechanism,whichpreciselycalibratestheimpactofeachinput
+in sequence-to-sequence tasks, offers a promising avenue to data point on the output sequence. It can be described as:
+tackle the problem of channel assignment. (cid:32) (cid:33)
+QKT
+A. Transformer Embedding Attention(Q,K,V)=softmax √ V, (10)
+d
+k
+Inconventionaltransformermodels,discretetokensareused
+as inputs. These tokens are mapped to continuous vectors in a where Q,K, and V represent the queries, keys, and values
+high-dimensional space using an embedding layer. Diverging respectively,allderivedfromtheembeddingsoftheinputCNR
+from this tradition, our task leverages a N ×K CNR matrix, matrix G. Here, d k signifies the dimensionality of the keys,
+denoted as G, which comprises real numbers. calculatedasd k =d model /h,withhbeingthenumberofheads
+Toprocessthisinputeffectively,wetreatitasasequenceof in the multi-head attention. This formulation clarifies how the
+N elements,eachbeingareal-valuedvectorofK dimensions. attentionmechanismlearnstoemphasizedifferentpartsofthe
+In place of the conventional embedding layer designed for input sequence while determining the output sequence.
+discrete tokens, we utilize a fully connected linear layer As the transformer navigates through various layers under-
+for the embedding process. This operation is mathematically going a series of transformations, it ultimately produces a se-
+representedbyE=GW+b,whereEdenotestheembedded quence that corresponds to the optimal channel-selection ma-
+output with dimensions N×d . In this transformation, we trix, S. Each element of this output sequence is a probability-
+model
+use a weight matrix W of dimensions K ×d . The bias distribution vector of length K, representing a row in S, and
+model
+termbisavectoroflengthd ,whichisaddedtoeachrow undergoes a one-hot encoding process to allocate a unique
+model
+of the matrix product GW, effectively broadcasting the bias channel to each user.
+acrossallN sequences.Thisapproachensuresthereal-valued Byemployinganencoder-onlytransformer,weleveragethe
+inputmatrixGofdimensionsN×K istransformedintoafor- self-attentionmechanismtoemphasizecrucialrelationshipsin
+mat suitable for subsequent processing in transformer layers. theinputdata.Thisapproachallowsthemodeltodirectlylearn
+Followingtheembeddingprocess,thetransformerarchitecture mappings from G to S, thereby creating a more streamlined
+processes the N embedded vectors, each of dimension d , model. It achieves the desired task efficiently without the
+model
+to yield an output sequence with N elements. added complexity and computational demands of a decoder.
+B. Positional Encoding
+D. Customized Loss Function
+In transformer models, positional encoding plays a crucial
+To enhance the solution for the channel assignment chal-
+roleinprovidingthemodelwithanotionoforderorsequence,
+lenge, we formulate a loss function tailored to the specific
+a feature not intrinsically available in the architecture. Lever-
+requirements of the task. In the optimal channel-selection
+aging this feature becomes particularly advantageous when
+matrix,S,eachrowcontainsasingle‘1’tosignifytheselected
+dealing with the structured CNR matrix G, where the relative
+channel for a user, while each column must have exactly two
+positions of rows and columns carry substantial information.
+‘1’s to indicate one channel shared between two users. Our
+Inourspecifictasksetup,weenhanceeachrowintheinput
+lossfunctionintegratesbothaccuracyandstructuraladherence
+matrixGthroughtheintegrationofastaticvector,determined
+aspects as follows:
+by the row’s position. This strategy assists the model in
+betterapprehendingandnavigatingtheintrinsicdatastructure. Loss=CrossEntropy(S,Sˆ)+λ·MSE (S,Sˆ), (11)
+col
+Consistent with conventional practices in transformer models,
+where CrossEntropy(S,Sˆ) measures the discrepancy between
+we opted for a fixed (non-learnable) sinusoidal positional
+theactualmatrixSandthepredictedmatrixSˆ,applyingarow-
+encoding.
+wise cross-entropy calculation for multi-class classification.
+C. Encoder-Only Transformer This ensures each row in Sˆ correctly represents a one-hot
+In addressing the problem where the output dimensionality encoded channel selection for a user. The term MSE (S,Sˆ)
+col
+remains fixed and independent of sequential decoding, utiliz- evaluates the mean squared errors between the sums of el-
+ingonlytheencoderportionofthetransformerisbothlogical ements in each column of Sˆ and the corresponding sums
+andsufficient.Thismethodfocusesonconvertingareal-valued in S, which must each total exactly 2, reflecting the shared
+sequencefromtheinputCNRmatrix,G,intoabinarychannel channels between pairs of users. This component serves as
+selection matrix, S. a regulatory term in the loss function, guiding the model
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on November 25,2025 at 11:16:25 UTC from IEEE Xplore. Restrictions apply.
+===== Page 5 =====
+to maintain the required matrix structure. The inclusion of utilizing a multi-carrier NOMA downlink mechanism. This
+the hyperparameter λ enables the adjustment of the balance mechanism limits channel assignment to two users per chan-
+betweenthecross-entropylossandthestructuralpenaltyterm, nel, hence N = 2K. We examined scenarios with configura-
+allowing fine-tuning of the loss function to conform to the tions of K =4,N =8 and K =5,N =10. A power budget
+specified constraints. of P = 500 and a channel bandwidth of B = 0.5 were set.
+T
+Using this loss function, the model is trained not only to The minimum data rates for both channels, Rmin and Rmin,
+1,k 2,k
+minimize the differences between the predicted and the true were predefined as Rmin =Rmin =R . CNRs were generated
+1,k 2,k 0
+channel-selection matrices but also to adhere to the strict row randomly following a Rayleigh fading channel model.
+and column constraints that define valid channel assignments. Totrainourtransformermodel,wecreatedadatasetthrough
+This enables the transformer to quickly identify the best user- programming and exhaustive search. The optimal channel-
+channelallocationsfrommanypossibleoptions,ensuringboth selection matrix S was identified that maximizes the sum
+adherence to the specified rules and optimized performance. data rate for each randomly generated CNR matrix G. This
+method prepared data samples for training the transformer to
+IV. SCALABILITYSOLUTIONSINTRANSFORMERMODEL
+efficiently generate channel-selection matrices for previously
+TRAININGFORLARGE-SCALENOMASYSTEMS
+unencountered CNR matrices. An extensive set of samples
+Implementing transformer models for channel assignment
+was generated, wherein each sample comprised a randomly
+in NOMA systems presents scalability challenges, especially
+constituted CNR matrix G, coupled with its optimal channel-
+with large CNR matrices. As the sizes of CNR matrices
+selection matrix S. This cumulative dataset was partitioned
+increase, so do the computational demands and memory re-
+randomly, allocating 80% for training purposes, while reserv-
+quirements, making the search for optimal channel-selection
+ing the remaining 20% for evaluating the performance of the
+matrices impractical. This complexity hinders the creation
+transformer model in the testing phase.
+of an extensive training dataset necessary for the effective
+The transformer model, developed using PyTorch, operates
+training of transformers.
+onanencoder-onlyarchitecture,startingwithafullyconnected
+To mitigate this, we train the transformer using simulated
+linearlayerattheembeddingphase.Thislayerisfollowedbya
+CNR matrices of reduced size and their corresponding op-
+successionofsixidenticallayers,eachfeaturingmulti-headat-
+timal channel-selection matrices. Specifically, we use CNR
+tentionlayersandpoint-wisefullyconnectedlayers,supported
+matrices G and their optimal channel-selection matrices S,
+byaresiduallayerstructureandlayernormalizationprocesses
+both of dimensions N×K, to train the transformer model for
+toensurestabilityandefficiency.Themulti-headoutcomesare
+handling input and output matrices expanded to dimensions
+then concatenated and streamlined through a fully connected
+(N +2)×(K+1).
+linearlayerbeforeundergoingaSoftmaxoperation.Thesetup
+Our training data preparation involves a zero-padding and
+utilizes a model dimension parameter (d = 128) and
+matrix-expansion strategy. This includes adding an all-zero model
+operates with four multi-head units (h=4).
+column at a random position to simulate a new, unused
+We implemented a custom loss function to guide the train-
+frequency channel and two all-zero rows at random positions
+ing process, regulated by a balancing parameter, λ = 10.
+for two additional users in the N ×K CNR matrix. These
+This crucial element harmonizes the dynamics between the
+zero entries signify that the corresponding user-channel pairs
+cross-entropy loss and the column penalty term. The Adam
+have zero channel gain. The optimal binary channel-selection
+optimizer, working at a learning rate of 0.0001, navigates the
+matrix, used as the training label, mirrors this zero-padding
+gradient descent optimization, gradually steering the model
+approach,ensuringthetransformerrecognizesthesenewpairs
+toward an optimal solution through training iterations.
+as invalid choices. In practice, we slightly modify the added
+Fig. 4 examines the dynamics of loss during the training
+columnsandrowsinthematricestocomplywiththechannel-
+phaseforaconfigurationofN =8usersandK =4channels.
+selection matrix specifications and the transformer model’s
+It traces the trajectory of loss as a function of the number of
+custom loss function [13].
+training epochs, highlighting a trend of diminishing loss with
+This expansion strategy increases the size of the training
+an increase in epochs. Notably, an expansion in the sample
+data matrices, enabling the transformer to train and make
+size contributes to a swifter decline in loss as the epochs
+predictions for larger systems without modifying its core
+progress, affirming the constructive role of large sample sizes
+architecture. This method provides a computationally efficient
+in enhancing model training efficacy.
+way to simulate the inclusion of extra users and channels in
+Fig. 5 showcases the results from the testing phase, high-
+the training data, thus preparing the model to handle large-
+lighting the transformer’s outstanding predictive accuracy. For
+scale NOMA system scenarios. Furthermore, to improve the
+scenarios with N = 6 and N = 8, the model successfully
+model’sprecision,wecanfine-tuneitwithanadditionalsmall
+identified the binary components of the channel-selection
+set of large-matrix training data that does not rely on matrix
+matrix S, achieving an accuracy rate that surpasses 90%. It
+expansion [13].
+also shows that the transformer’s performance benefits from
+V. SIMULATIONRESULTS larger datasets. Regarding larger CNR matrices in N = 10
+Simulations were conducted to emulate a base station’s scenarios,thepredictiveaccuracyexceeded90%withadataset
+communication with N users over K frequency channels, comprising 50,000 samples. Although this analysis is not yet
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on November 25,2025 at 11:16:25 UTC from IEEE Xplore. Restrictions apply.
+===== Page 6 =====
+100
+10-1
+10-2
+0 100 200 300 400 500 600 700 800 900 1000
+Epochs
+ssoL
+98
+User Num:8; Sample Size:50000
+User Num:8; Sample Size:100000
+96
+User Num:8; Sample Size:150000
+User Num:8; Sample Size:200000
+User Num:8; Sample Size:250000 94
+User Num:8; Sample Size:300000
+92
+90
+88
+86
+84
+0 0.5 1 1.5 2 2.5 3
+Total Data Size (Samples) 105
+Fig. 4. Loss Dynamics During Training Phase with Varying Sample Sizes.
+This figure elucidates the loss dynamics throughout the training phase for a
+system configured with N = 8 users and K = 4 channels. The trajectory
+portraysanotabletrendofdecreasinglossasthenumberoftrainingepochs
+increases,atrendthatisamplifiedwithlargersamplesizes.
+complete, initial findings indicate that the accuracy is poised
+to improve as the dataset size increases. Concurrently, we are
+examining our scalability strategy for producing additional
+training data for these larger matrix configurations. The in-
+sights gained from this ongoing investigation are anticipated
+to shed light on the model’s capabilities when handling large-
+scale NOMA wireless communication systems.
+VI. CONCLUSION
+This research presents an innovative approach for optimiz-
+ing resource allocation in multi-carrier NOMA downlink sys-
+tems, employing a transformer-driven strategy that effectively
+interprets and utilizes CNR matrix characteristics. By deploy-
+inganencoder-onlytransformermodelwithafinelytunedloss
+function, our method achieves high predictive accuracy. The
+testing results highlight the transformer model’s exceptional
+capability in determining optimal channel assignments. Our
+findings also indicate that the model’s accuracy is expected to
+surpass90%withincreasesindatasetsize,affirmingthevalue
+of extensive training data in this context. As we continue to
+explore scalability solutions for generating training data for
+larger matrix configurations, the insights from this research
+are expected to illuminate the transformer model’s capacity to
+handle data from complex matrix structures. The encouraging
+outcomesofthisstudyadvocateforwiderexplorationandim-
+plementationofadvanceddeeplearningtechniquesinwireless
+communication systems.
+REFERENCES
+[1] Y.Fu,L.Salau¨n,C.W.Sung,andC.S.Chen,“Subcarrierandpower
+allocation for the downlink of multicarrier NOMA systems,” IEEE
+Trans.Veh.Technol.,vol.67,no.12,pp.11833–11847,Dec.2018.
+[2] B.Di,L.Song,andY.Li,“Sub-channelassignment,powerallocation,
+anduserschedulingfornon-orthogonalmultipleaccessnetworks,”IEEE
+Trans.WirelessCommun.,vol.15,no.11,pp.7686–7698,Nov.2016.
+)%(
+ycaruccA
+tseT
+User Number: 6
+User Number: 8
+User Number: 10
+Fig.5. TestAccuracyasaFunctionofDataSize.Thegraphillustratesthe
+transformer model’s test accuracy across varying data sample sizes in three
+userscenarios(N =6,N =8,andN =10).Itdemonstrateshighaccuracy,
+whichshowsapositiveincreasingtrendwithlargerdatasamplesizes.
+[3] J. Zhu, J. Wang, Y. Huang, S. He, X. You, and L. Yang, “On optimal
+powerallocationfordownlinknon-orthogonalmultipleaccesssystems,”
+IEEEJ.Sel.AreasCommun.,vol.35,no.12,pp.2744–2757,Dec.2017.
+[4] R. Ruby, S. Zhong, H. Yang, and K. Wu, “Enhanced uplink resource
+allocation in non-orthogonal multiple access systems,” IEEE Trans.
+WirelessCommun.,vol.17,no.3,pp.1432–1444,Mar.2018.
+[5] J.Zhao,Y.Liu,K.K.Chai,Y.Chen,andM.Elkashlan,“Jointsubchan-
+nelandpowerallocationforNOMAenhancedD2Dcommunications,”
+IEEETrans.Commun.,vol.65,no.11,pp.5081–5094,Nov.2017.
+[6] M.W.Baidas,M.S.Bahbahani,E.Alsusa,K.A.Hamdi,andZ.Ding,
+“JointD2Dgroupassociationandchannelassignmentinuplinkmulti-
+cell NOMA networks: A matching-theoretic approach,” IEEE Trans.
+Commun.,vol.67,no.12,pp.8771–8785,Dec.2019.
+[7] K.Wang,F.Fang,D.B.d.Costa,andZ.Ding,“Sub-channelscheduling,
+task assignment, and power allocation for OMA-based and NOMA-
+basedMECsystems,”IEEETrans.Commun.,vol.69,no.4,pp.2692–
+2708,Apr.2021.
+[8] D.-Y. Kim, H. Jafarkhani, and J.-W. Lee, “Low-complexity dynamic
+resource scheduling for downlink MC-NOMA over fading channels,”
+IEEE Trans. Wireless Commun., vol. 21, no. 5, pp. 3536–3550, May
+2022.
+[9] C.He,Y.Hu,Y.Chen,andB.Zeng,“Jointpowerallocationandchannel
+assignmentforNOMAwithdeepreinforcementlearning,”IEEEJ.Sel.
+AreasCommun.,vol.37,no.10,pp.2200–2210,Oct.2019.
+[10] C. Chaieb, F. Abdelkefi, and W. Ajib, “Deep reinforcement learning
+forresourceallocationinmulti-bandandhybridOMA-NOMAwireless
+networks,” IEEE Trans. Commun., vol. 71, no. 1, pp. 187–198, Jan.
+2023.
+[11] C. Shang, Y. Sun, H. Luo, and M. Guizani, “Computation offloading
+andresourceallocationinNOMA–MEC:Adeepreinforcementlearning
+approach,”IEEEInternetThingsJ.,vol.10,no.17,pp.15464–15476,
+Sep.2023.
+[12] A.Vaswani,N.Shazeer,N.Parmar,J.Uszkoreit,L.Jones,A.N.Gomez,
+L.Kaiser,andI.Polosukhin,“Attentionisallyouneed,”inConference
+on Neural Information Processing Systems (NIPS), Long Beach, CA,
+USA,2017.
+[13] L. Dong, “Leveraging transformers for enhanced resource allocation
+in multi-carrier NOMA wireless communication systems,” in IEEE
+InternationalConferenceonMachineLearningforCommunicationand
+Networking(ICMLCN),Stockholm,Sweden,May2024.
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on November 25,2025 at 11:16:25 UTC from IEEE Xplore. Restrictions apply.

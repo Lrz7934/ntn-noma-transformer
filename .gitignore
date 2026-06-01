@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Env (we use named conda env, not in-repo venv, but just in case)
+.venv/
+venv/
+env/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Outputs (large) — keep folder via .gitkeep, ignore content
+outputs/checkpoints/*
+!outputs/checkpoints/.gitkeep
+outputs/logs/*
+!outputs/logs/.gitkeep
+outputs/figures/*
+!outputs/figures/.gitkeep
+
+# Model artefacts
+*.pt
+*.pth
+*.ckpt
+
+# Data caches
+*.npy
+*.npz
+data_cache/
+
+# Overnight run backups
+outputs/_backup_pre_overnight/

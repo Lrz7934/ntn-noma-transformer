@@ -1,0 +1,14 @@
+name: topic1-ntn
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pytorch
+  - numpy
+  - scipy
+  - matplotlib
+  - pandas
+  - pyyaml
+  - pytest
+  - tqdm
+  - tensorboard

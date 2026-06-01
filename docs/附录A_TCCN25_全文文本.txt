@@ -1,0 +1,1440 @@
+
+===== Page 1 =====
+4926 IEEETRANSACTIONSONCOGNITIVECOMMUNICATIONSANDNETWORKING,VOL.12,2026
+Transformer-Based Dynamic Resource Allocation
+for Multi-Carrier NOMA Systems
+Liang Dong , Senior Member, IEEE, Jun Huang , Senior Member, IEEE,
+and Robert W. Heath Jr. , Fellow, IEEE
+Abstract—We present an attention-based transformer learn- However, realizing the full potential of NOMA requires opti-
+ing approach for dynamic resource allocation in multi-carrier mal resource allocation, which involves the joint optimization
+non-orthogonal multiple access (NOMA) downlink systems.
+of user pairing, subchannel assignment, and power alloca-
+We propose transformer architectures for optimizing channel
+tion [5]—a combinatorial and non-convex problem that is
+assignment under both time-invariant and time-varying channel
+conditions, with subsequent power allocation optimization for NP-hard[6].Traditionaliterativeorheuristicapproachesoften
+sum-rate maximization. For time-invariant channels, we employ suffer from high computational cost or suboptimal perfor-
+an encoder-only transformer with multi-head attention mech- mance in real-time applications [7], [8], [9].
+anisms that processes channel-gain-to-noise ratio matrices to
+Recent research has explored various techniques to address
+generate optimal channel-assignment matrices. For time-varying
+resource allocation challenges in NOMA systems. Matching
+channels, we develop a hierarchical temporal correlation trans-
+former that models user-specific temporal patterns before theory has been applied to model the subchannel assignment
+capturing inter-user dependencies. The custom loss functions problemasamany-to-manytwo-sideduser-subchannelmatch-
+address channel assignment constraints and temporal stability inggame[10],[11].Dual-userperchannelstrategieshavebeen
+requirements. Numerical results demonstrate our approach’s
+proposed, combining optimal power allocation with matching
+superiority over baseline neural networks, achieving 95% accu-
+algorithms for channel assignment [12]. While promising,
+racy in identifying optimal channel assignments while offering
+polynomialtimecomplexitycomparedtothefactorialcomplexity these approaches often face computational scalability limi-
+of exhaustive search methods. tations in larger systems. Machine learning techniques have
+shown potential in addressing complex optimization problems
+IndexTerms—Non-orthogonalmultipleaccess(NOMA),trans-
+formerneuralnetworks,channelassignmentoptimization,power in wireless communications. Deep neural networks have been
+allocation, time-varying channels, dynamic resource allocation, developedforpowerallocationanduserschedulingtoincrease
+multi-carrier wireless systems. sum rates in various NOMA scenarios [13], [14], [15]. Rein-
+I. INTRODUCTION forcement learning (RL) approaches have been proposed for
+NON-ORTHOGONAL multiple access (NOMA) exploits dynamic resource allocation [16], [17], [18], [19], but face
+the power domain to multiplex users, allowing multiple limitations in practical applications. RL methods inherently
+maximizecumulativefuturerewards,whereasresourcealloca-
+users to share the same time–frequency resources [1], [2],
+tion requires immediate decisions that adapt to instantaneous
+[3]. Combined with successive interference cancellation (SIC)
+channelstateinformation.Moreover,theiterativeprocessesin
+at the receiver, NOMA achieves higher spectral efficiency
+RL lead to high computational complexity, making them less
+than classical orthogonal multiple access (OMA) schemes
+suitable for real-time applications in dynamic wireless envi-
+such as time-division and frequency-division multiple access
+ronments. Recent work has explored alternative data-driven
+(TDMA/FDMA) [4]. While OMA provides interference-free
+approaches such as active inference that minimize prediction
+transmission by assigning each user to a distinct orthogonal
+errorsratherthanmaximizingcumulativerewards[20],though
+resource block (in time or frequency), its spectral efficiency
+thesemethods stillrequire iterativebeliefupdates andparticle
+is inherently limited. NOMA overcomes this constraint by
+filtering.
+enabling multiple users to share the same resource blocks
+To overcome these challenges, we propose two novel
+throughpower-domainmultiplexingwithSICdecoding,offer-
+transformer-based approaches for resource allocation in
+ing higher throughput under the same total power budget.
+multi-carrier NOMA downlink systems. Unlike RL methods
+Received9July2025;revised28September2025and11November2025; thatrequireextensiveiterativetrainingthroughexplorationand
+accepted7December2025.Dateofpublication17December2025;dateof
+exploitation over many episodes, our approach directly learns
+currentversion15January2026.Theassociateeditorcoordinatingthereview
+ofthisarticleandapprovingitforpublicationwasL.B.Le.(Corresponding the mapping from instantaneous channel states to optimal
+author:LiangDong.) assignments with a single forward pass during inference. Our
+LiangDongiswiththeDepartmentofElectricalandComputerEngineering,
+first contribution is an encoder-only transformer architecture
+BaylorUniversity,Waco,TX76798USA(e-mail:Liang_Dong@baylor.edu).
+JunHuangiswiththeDepartmentofElectricalEngineeringandComputer for time-invariant channel conditions, which efficiently maps
+Science,SouthDakotaStateUniversity,Brookings,SD57007USA. the channel-gain-to-noise ratio (CNR) matrix to the opti-
+Robert W. Heath Jr. is with the Department of Electrical and Computer
+mal channel-selection matrix. The self-attention mechanism
+Engineering,UniversityofCaliforniaSanDiego,LaJolla,CA92093USA.
+DigitalObjectIdentifier10.1109/TCCN.2025.3645467 enablesthemodeltoweightheimportanceofdifferentchannel
+2332-7731©2025IEEE.Allrightsreserved,includingrightsfortextanddatamining,andtrainingofartificialintelligence
+andsimilartechnologies.Personaluseispermitted,butrepublication/redistributionrequiresIEEEpermission.
+Seehttps://www.ieee.org/publications/rights/index.htmlformoreinformation.
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 2 =====
+DONGetal.:TRANSFORMER-BASEDDYNAMICRESOURCEALLOCATIONFORNOMASYSTEMS 4927
+gains when making assignment decisions, capturing complex
+patterns that traditional optimization techniques struggle to
+model. We incorporate a custom loss function that enforces
+the structural constraints of the channel-selection matrix,
+ensuring that generated solutions adhere to NOMA system
+requirements.Thiscombinationofpowerfulfeatureextraction
+capabilitiesandproblem-specificconstraintsallowsourmodel
+toefficientlygeneratenear-optimalchannelassignmentswhile
+maintaining flexibility across various system configurations.
+This approach reduces computational complexity from fac-
+torial to polynomial time, with inference complexity scaling
+quadratically with the number of users in the dominant term,
+Fig.1. AMulti-carrierNOMADownlinkSystem.Thissystemadherestoa
+enabling real-time inference. user-channelallocationprotocolwhereineachfrequencychannelisassigned
+Our second contribution extends the framework to totwousers,maintainingauser-channelratioof2(i.e.,N =2K).
+time-varying channels through a temporal correlation trans-
+former. This hierarchical architecture explicitly processes
+approachbylimitingtheuser-channelratiototwo(N =2K),
+each user’s temporal sequence independently before model-
+as shown in Fig. 1, based on empirical research [12].
+inginter-userdependencies,effectivelydisentanglingcomplex
+For the k-th channel serving two users, we define the
+relationships in dynamic environments. The model balances
+channel-gain-to-noise ratios (CNRs) as g and g . Follow-
+responsiveness to channel variations with assignment sta- 1,k 2,k
+ing NOMA principles, we assume g ≥ g and allocate
+bility, adapting its behavior according to the severity of 1,k 2,k
+more power to the user with the lower CNR, i.e., p ≤p .
+channel fluctuations. By decoupling temporal dynamics from 1,k 2,k
+Under this allocation, the strong user (with higher CNR and
+cross-user relationships in user-channel assignment decisions,
+lower power) first decodes the higher-power signal intended
+ourapproachachievesbetteraccuracywithsignificantlylower
+fortheweakuserandremovesitviaSIC,thendecodesitsown
+computational complexity compared to traditional optimiza-
+signal, while the weak user directly decodes its own signal
+tion methods. While RL methods struggle to balance imme-
+treating the strong user’s lower-power signal as interference.
+diate performance with stability in dynamic environments
+Theachievabledataratesforthetwousersonthek-thchannel
+due to their cumulative reward optimization, our hierarchi-
+are given by
+cal temporal-aware architecture explicitly models temporal
+correlations, achieving both high instantaneous performance R =Blog (1+p g ), (1)
+1,k 2 1,k 1,k
+andassignmentstability.Ourcomprehensivenumericalresults (cid:18) (cid:19)
+p g
+demonstrate the superiority of the proposed approaches in R 2,k =Blog 2 1+ 1+ 2 p ,k 2 g ,k . (2)
+termsofsumratemaximization,computationalefficiency,and 1,k 2,k
+robustness across different channel conditions. Given a fixed power budget, we aim to maximize the
+The remainder of this paper is organized as follows. sum data rate by optimizing power allocation and channel
+SectionIIpresentsthesystemmodelandproblemformulation. assignment. The optimization problem can be formulated as
+SectionIIIintroducesourproposedtransformer-basedresource K
+(cid:88)
+allocation approach for time-invariant channels. Section IV maximize R = [R +R ] (3a)
+sum 1,k 2,k
+g,p
+details the temporal correlation transformer for time-varying k=1
+channels. Numerical results and performance analysis are subject to R ≥Rmin, n∈{1,2}, ∀k ∈{1,...,K},
+n,k n,k
+providedinSectionV.Finally,SectionVIconcludesthepaper (3b)
+and discusses future research directions.
+K
+(cid:88)
+(p +p )≤P , (3c)
+1,k 2,k T
+II. SYSTEMMODELANDRESOURCEALLOCATION
+k=1
+FRAMEWORKSFORMULTI-CARRIERNOMADOWNLINK
+0≤p ≤p , ∀k ∈{1,...,K}, (3d)
+1,k 2,k
+NOMA is a radio access technology in wireless networks,
+where R and R are given by (1) and (2), respec-
+offering enhanced spectral efficiency through power-domain 1,k 2,k
+tively. Rmin is the minimum data rate requirement for
+multiplexing. We focus on a downlink multi-carrier (MC)- n,k
+each user, P is the total power budget at the base
+NOMA system that comprises N users and K frequency T
+station, g = {g ,g ,...,g ,g } represents the
+channels, each with bandwidth B. The base station allocates 1,1 2,1 1,K 2,K
+selected CNRs of the assigned user channels, and p =
+powerp fortransmittingsignalstothen-thuseronthek-th
+n,k {p ,p ,...,p ,p } represents the power allocations.
+channel,allowingmultipleusers’signalstobemultiplexedon 1,1 2,1 1,K 2,K
+Following the approach in [12], for a given channel assign-
+a single channel.
+ment and corresponding selected CNR set g, the optimal
+At the receiver, SIC is employed to decode the multiplexed
+signals by successively decoding and removing higher-power power allocation p can be derived. Let A n,k = 2R n mi , n k /B and
+assume A ≥2. The solution to (3) is given by
+signalcomponents,enablingthedetectionoflower-powersig- 2,k
+nalswithreducedinterference.Tomitigatethecomplexityand g q −A +1
+p = 2,k k 2,k , (4)
+processing delays associated with SIC, we adopt a practical 1,k A g
+2,k 2,k
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 3 =====
+4928 IEEETRANSACTIONSONCOGNITIVECOMMUNICATIONSANDNETWORKING,VOL.12,2026
+Fig.2. AnexampleofCNRmatrixandoptimalchannelassignments.The Fig.3. Thehistogramillustratesthedistributionofthesumdatarate(Rsum)
+displayed matrix visualizes the CNR values for different user-channel pairs withnormalizedprobabilitiesonthey-axis.Thepeakvalueinthedistribution,
+withagrayscalecolormap;higherCNRvaluescorrespondtodarkershades. indicated by the red dashed vertical line, represents the maximum sum data
+Theredoverlayindicatesthepairsselectedintheoptimalchannelassignment rateundertheoptimalchannelassignment.
+solution,representingthepairsthatcontributetothemaximumsumdatarate.
+Our goal is to construct a binary channel-selection matrix
+p =q −p , (5)
+2,k k 1,k
+S∈{0,1}N×K that defines the optimal user-channel pairs. S
+where k ∈ {1,...,K} and the optimal power budget q for is characterized by having exactly one entry of 1 in each row
+k
+the k-th channel is determined by and exactly two entries of 1 in each column. This structure
+ensures that each user is assigned to one channel, and each
+(cid:20)
+B A A 1
+(cid:21)+
+q = − 2,k + 2,k − , (6) channel is shared by exactly two users. Such a matrix can
+k λ g g g
+1,k 2,k 2,k γk be constructed through row permutations of the concatenated
+identity matrix [I(K);I(K)], where I(K) denotes the K×K
+with the lower limit γ defined as
+k
+identity matrix. The number of distinct valid configurations
+γ = A 2,k (A 1,k −1) + A 2,k −1 . (7) for S corresponds to the number of unique permutations
+k g 1,k g 2,k of a multiset with each identity row appearing twice, given
+by (2K)!/2K = N!/2K. This highlights the combinatorial
+The parameter λ is determined using a water-filling algorithm
+tosatisfy
+(cid:80)K
+q =P .q doesnotfallbelowthethreshold
+complexityofanexhaustivesearchfortheoptimalassignment.
+k=1 k T k For instance, with K = 5 and N = 10, there are 10!/25 =
+γ to maintain the quality of service.
+k
+113,400 valid matrices to consider.
+As an OMA reference (TDMA/FDMA), the corresponding
+Fig. 2 illustrates an example CNR matrix with K = 5,
+sumrateunderequaltotalpowerP andoneuserperresource
+T
+(cid:80) where the optimal channel assignments for sum-rate maxi-
+blockis Blog (1+p g ),representingthewell-known
+k 2 k n⋆,k mization, obtained through exhaustive search, are marked in
+lower-efficiency baseline relative to NOMA.
+red. Fig. 3 presents the distribution of the sum data rate,
+Having established the strategy for optimal power alloca-
+indicating the peak value achieved with the optimal channel
+tion, we now address the channel assignment problem. The
+assignment and corresponding power allocation. The optimal
+objective is to optimally assign exactly two distinct users to
+channel-selection matrix S for this example is
+each of the K channels to maximize the sum data rate. The
+assignment is based on the N ×K CNR matrix
+ 
+0 0 0 1 0
+ 
+g
+(1),1
+g
+(1),2
+··· g
+(1),K
+1 0 0 0 0
+ 
+g (2),1 g (2),2 ··· g (2),K 0 1 0 0 0
+G= 
+
+. .
+.
+. .
+.
+... . .
+.
+ 
+
+, (8)  
+
+1 0 0 0 0  
+
+0 0 0 0 1
+g (N),1 g (N),2 ··· g (N),K S= 0 0 1 0 0   . (9)
+ 
+where g
+(n),k
+denotes the CNR for user n on channel k. 0 0 0 1 0
+ 
+When channel k is assigned to users i and j, we define 0 1 0 0 0
+ 
+g
+1,k
+and g
+2,k
+such that g
+1,k
+= g
+(i),k
+and g
+2,k
+= g
+(j),k
+, 0 0 1 0 0
+with g ≥ g . This forms the selected CNR set g = 0 0 0 0 1
+(i),k (j),k
+{g ,g ,...,g ,g }. Given g for a specific channel
+1,1 2,1 1,K 2,K
+assignment strategy, we can derive the optimal power allo- This matrix corresponds to the optimal channel assignments
+cation p using the solutions outlined before. marked in red in Fig. 2.
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 4 =====
+DONGetal.:TRANSFORMER-BASEDDYNAMICRESOURCEALLOCATIONFORNOMASYSTEMS 4929
+The transformer operates by treating the input as a sequence
+of data points, where each element is comprehended in its
+context, encapsulating not only its intrinsic value but also
+its positional information. In the context of this task, the
+real-valued sequence derived from matrix G incorporates not
+merely the CNR values but also their corresponding row and
+column positions, facilitating a detailed understanding of the
+user–channel relationships and the cross-user dependencies
+presentintheCNRmatrix.Priortobeinginputintothetrans-
+former, the CNR matrix undergoes a normalization process,
+Fig.4. Machinelearning-basedframeworkforoptimalchannelassignment ensuring that each entry falls within the range [0,1].
+inNOMAdownlinktransmission.Adeep-learningneuralnetworkistrained One of the defining features of the transformer is its
+usingsimulatedCNRmatricesasinputandoptimalchannel-selectionmatrices
+attention mechanism, which allows the model to weigh the
+astargets.ThetrainednetworktakesinestimatedormeasuredCNRmatrices
+andgenerateschannel-selectionmatricesforoptimalresourceallocation. influence of each input element when computing the output
+sequence. This feature is particularly beneficial in this sce-
+nario, enabling the system to recognize and prioritize the
+ThetaskofresourceallocationforMC-NOMAtransmission most pertinent user-channel pairings in an extensive search
+presents a significant computational challenge. The problem space. In constructing S, the transformer essentially carries
+involvesoptimallyassigningtwodistinctuserstoeachchannel out a translation task, converting a real-valued sequence into
+to maximize the sum data rate. Optimization problem (3) is a binary one, thereby naturally delineating optimal selections
+formulated as a mixed integer programming problem, known through a learned understanding of the complex relationships
+as NP-hard. To address this complexity and achieve optimal and dynamics harbored in the CNR matrix.
+resource allocation, we propose utilizing machine learning
+frameworks to assign frequency channels while incorporating
+A. Transformer Embedding
+the optimal power allocation strategy.
+Fig.4illustratesthemachinelearningframeworksemployed In conventional transformer models, discrete tokens are
+to address the resource allocation problem in NOMA down- used as inputs and mapped to continuous vectors in a
+link transmission. The proposed solution involves training a high-dimensional space using an embedding layer. However,
+deep learning neural network that accepts the CNR matrix our task leverages a N ×K CNR matrix, denoted as G ∈
+G as input and generates the channel-selection matrix S RN×K, which comprises real numbers.
+as output. During the training phase, the network is fed Toeffectivelyprocessthisinput,wetreatitasasequenceof
+withsimulatedCNRmatricesandtheircorrespondingoptimal N elements,eachbeingareal-valuedvectorofK dimensions.
+channel-selection matrices which serve as targets or labels. Instead of using the conventional embedding layer designed
+These optimal matrices are obtained through an exhaustive for discrete tokens, we employ a fully connected linear layer
+searchprocessthatincorporatesoptimalpower-allocationsolu- for the embedding process. This operation is E=GW+b,
+tions.Oncetheneuralnetworkisadequatelytrained,itcanbe whereE∈RN×dmodel denotestheembeddedoutput,andd model
+deployed in real-time scenarios. In the inference phase, the is the dimension of the embedding space. The transformation
+trained network takes in a new estimated or measured CNR isperformedusingaweightmatrixW∈RK×dmodel andabias
+matrix and produces the channel-selection matrix, enabling
+vectorb∈Rdmodel.Thebiasvectorisaddedtoeachrowofthe
+optimalresourceallocationforNOMAdownlinktransmission. matrix product GW, effectively broadcasting the bias across
+This machine learning-based approach offers an efficient and all N sequences. This approach ensures that the real-valued
+adaptive solution to the complex optimization problem of inputmatrixG∈RN×K istransformedintoaformatsuitable
+resource allocation. forsubsequentprocessinginthetransformerlayers.Following
+the embedding process, the transformer architecture processes
+the N embedded vectors, each of dimension d , to yield
+III. TRANSFORMERFRAMEWORKFORMC-NOMA model
+an output sequence with N elements.
+CHANNELASSIGNMENT
+With the system model and resource allocation challenges
+B. Positional Encoding
+for MC-NOMA downlink, we propose a transformer-based
+framework to solve the channel assignment problem. The In transformer models, positional encoding plays a crucial
+transformer architecture, originally introduced for sequence- roleinprovidingthemodelwithanotionoforderorsequence,
+to-sequence tasks in natural language processing [21], has a feature not intrinsically available in the architecture. Lever-
+shown remarkable performance in various domains due to its aging this feature becomes particularly advantageous when
+ability to capture complex dependencies in data [22], [23]. dealing with the structured CNR matrix G, where the relative
+Given the CNR matrix G ∈ RN×K, where N is the positions of rows and columns carry substantial information.
+number of users and K is the number of channels, our In our specific task setup, we enhance each row in the
+objective is to find the optimal channel-selection matrix S ∈ embedded matrix E through the integration of a static vector,
+{0,1}N×K. The transformer maps the input CNR matrix to determined by the row’s position. This strategy assists the
+theoutputchannel-selectionmatrix,i.e.,S=Transformer(G). model in better apprehending and navigating the intrinsic
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 5 =====
+4930 IEEETRANSACTIONSONCOGNITIVECOMMUNICATIONSANDNETWORKING,VOL.12,2026
+datastructure.Consistentwithconventionalpracticesintrans- where U embodies the collective insights gained from
+formermodels,weoptedforafixed(non-learnable)sinusoidal each attention head, synthesized through the matrix W ∈
+o
+positional encoding. The entries of the positional encoding Rdmodel×dmodel to inform the subsequent processing layers.
+matrix P∈RN×dmodel are given by Afterthemulti-headattentionoperation,residualconnection
+and layer normalization [25] are performed. With residual
+(cid:18) (cid:19) (cid:18) (cid:19)
+n n
+P =sin , P =cos , connection, the output of the multi-head attention is summed
+n,2i l m 2i a / x dmodel n,2i+1 l m 2i a / x dmodel with the input to the multi-head attention operation. The layer
+normalization is given by
+where l is the maximal context length that the transformer
+max
+can handle, and n ∈ {1,2,...,N} represents the user index. U˜ =LayerNorm(E˜ +U;γ
+1
+,β
+1
+), γ
+1
+,β
+1
+∈Rdmodel. (15)
+TheembeddedmatrixwithpositionalencodingE˜ ∈RN×dmodel
+is given by E˜ =E+P. TheLayerNormoutputservesastheinputtoafullyconnected
+feed-forward network. This network is individually applied to
+every position corresponding to each row within the matrix
+C. Encoder-Only Transformer U˜ ∈ RN×dmodel. It involves two linear transformations sepa-
+rated by a ReLU activation function as
+In addressing the problem where the output dimensionality
+remains fixed and independent of sequential decoding, uti- Z=ReLU(U˜W +b )W +b ,
+1 1 2 2
+lizing only the encoder portion of the transformer is both
+W
+1
+∈Rdmodel×df,W
+2
+∈Rdf×dmodel. (16)
+logical and sufficient [24]. This method focuses on converting
+a real-valued sequence from the input CNR matrix, G, into a The feed-forward network’s output is directed into another
+binary channel-selection matrix, S. residual connection and layer normalization operation as
+an
+T
+N
+he
+×
+o
+K
+bje
+i
+c
+n
+t
+p
+iv
+u
+e
+t
+i
+m
+s
+a
+to
+tri
+d
+x
+e
+t
+v
+o
+el
+a
+o
+n
+p
+N
+a f
+×
+un
+K
+cti
+o
+o
+u
+n
+tp
+th
+u
+a
+t
+t
+m
+ef
+a
+f
+t
+e
+ri
+c
+x
+ti
+,
+v
+c
+e
+a
+ly
+ptu
+m
+r
+a
+in
+p
+g
+s Z˜ =LayerNorm(U˜ +Z;γ
+2
+,β
+2
+), γ
+2
+,β
+2
+∈Rdmodel. (17)
+inherentpatternswithintheinput.Theuseoftheencoderalone The transformer block output Z˜ ∈ RN×dmodel has the same
+is advantageous, as it adeptly learns the interrelationships dimension as the input E˜ ∈ RN×dmodel. The transformer
+among various input segments, thereby negating the need for encoder is a composition of N transformer blocks, each with
+x
+a decoder. It comprehensively interprets the input, analyzing distinct parameters.
+the CNR matrix to uncover its complex dynamics. ThetransformerprocessestheinputthroughN transformer
+x
+Theencoderutilizestheself-attentionmechanismviaquery blocks that undergo a series of transformations. Ultimately,
+matrixQ,keymatrixK,andvaluematrixV,allderivedfrom the data passes through a linear layer followed by a softmax
+the embedded matrix E˜ of the input CNR matrix. Through a function to produce a sequence corresponding to the optimal
+multi-headattentionmechanism,theencoderdividesthequery, channel-selection matrix, S ∈ RN×K. Each element of this
+key, and value into h segments, each processed as a distinct output sequence is a probability distribution vector of length
+attention head. The query, key, and value matrices for the ith K, representing a row in S. This sequence then undergoes
+attention head are given by a one-hot encoding process to uniquely allocate a channel to
+each user.
+Q
+i
+=E˜W
+q,i
+, W
+q,i
+∈Rdmodel×dk, (10)
+By employing an encoder-only transformer, we utilize the
+K
+i
+=E˜W
+k,i
+, W
+k,i
+∈Rdmodel×dk, (11) self-attentionmechanismtoemphasizecrucialrelationshipsin
+V
+i
+=E˜W
+v,i
+, W
+v,i
+∈Rdmodel×dk, (12) theinputdata.Thisapproachallowsthemodeltodirectlylearn
+mappings from G to S, thereby creating a more streamlined
+where i ranges from 1 to h, and d = d /h. The model. It achieves the desired task efficiently without the
+k model
+self-attention mechanism for the ith head is formulated as added complexity and computational demands of a decoder.
+(cid:18)
+Q
+KT(cid:19)
+Attention (Q ,K ,V )=softmax √i i V , (13) D. Customized Loss Function
+i i i i i
+d
+k
+Toenhancethesolutionforthechannelassignmentproblem,
+where the softmax function ensures a distribution of weights we formulate a loss function tailored to the specific require-
+across the sequence, enabling the model to focus on relevant ments of the task. In the optimal channel-selection matrix,
+parts of the input. The attention mechanism significantly S, each row contains a single ‘1’ to signify the selected
+enhances the transformer’s capability to discern and leverage channel for a user, while each column must have exactly two
+complex relationships within the embeddings of the CNR ‘1’s to indicate one channel shared between two users. Our
+matrix,leadingtoaccuratepredictionsofthechannel-selection lossfunctionintegratesbothaccuracyandstructuraladherence
+matrix. Each attention head is tasked with capturing distinct aspects as
+aspects of the input data, enriching the model’s overall inter-
+Loss=CrossEntropy(S,Sˆ)+λ·MSE (S,Sˆ), (18)
+pretative and predictive prowess. The outputs of these heads col
+are aggregated to form the multi-head attention as where CrossEntropy(S,Sˆ) measures the discrepancy between
+theactualmatrixSandthepredictedmatrixSˆ,applyingarow-
+U=Attention(Q,K,V)
+wise cross-entropy calculation for multi-class classification.
+=[Attention 1 ,Attention 2 ,··· ,Attention h ]W o , (14) This ensures each row in Sˆ correctly represents a one-hot
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 6 =====
+DONGetal.:TRANSFORMER-BASEDDYNAMICRESOURCEALLOCATIONFORNOMASYSTEMS 4931
+Algorithm1TrainingTransformerforTime-InvariantChannel
+Assignment
+1: Input: (N,K), P T , R min , total samples M
+2: Output: Trained transformer M
+3: // Dataset Generation
+4: for i=1 to M do
+5: Generate G(i) ∈[0,1]N×K
+6: Compute optimal S(i) via exhaustive search
+7: end for
+8: Split dataset into train/val/test
+Fig. 5. The custom loss function employed to train the model, which 9: // Training
+optimizes the alignment between the predicted and actual channel-selection
+10: Initialize model M with parameters θ
+matrices while enforcing the row and column constraints that define valid
+channelassignments. 11: for epoch e=1 to E do
+12: for each minibatch (G,S) do
+13: Sˆ =M(G)
+encoded channel selection for a user. The term MSE col (S,Sˆ) 14: L=CE(S,Sˆ)+λMSE col (S,Sˆ)
+evaluates the mean squared errors between the sums of ele- 15: Update θ using Adam optimizer
+ments in each column of Sˆ and the corresponding sums in 16: end for
+S, which must each total exactly 2, reflecting the shared 17: Early stop if validation loss increases
+channels between pairs of users. This component serves as 18: end for
+a regulatory term in the loss function, guiding the model 19: return M
+to maintain the required matrix structure. The inclusion of
+the hyperparameter λ enables the adjustment of the balance
+betweenthecross-entropylossandthestructuralpenaltyterm, The transformer mapping S = Transformer(G) and infer-
+allowing fine-tuning of the loss function to conform to the ence pipeline remain unaffected. For M > 2, closed-form
+specified constraints (Fig. 5). For the row-wise cross-entropy power allocation analogous to (4)–(7) becomes unavailable,
+but standard convex or iterative allocation methods can be
+N K
+CrossEntropy(S,Sˆ)=− (cid:88)(cid:88) S log(Sˆ ). (19) incorporated in the same sum-rate evaluation framework.
+ij ij
+i=1j=1
+For the column-wise mean squared error E. Training Strategy
+1) Dataset Generation and Model Training: We generate a
+K (cid:32) N N (cid:33)2
+MSE (S,Sˆ)= 1 (cid:88) (cid:88) S − (cid:88) Sˆ , (20) dataset of paired CNR matrices and their corresponding opti-
+col K ij ij mal channel-selection matrices. For each randomly generated
+j=1 i=1 i=1
+CNR matrix G, we determine the optimal channel-selection
+where N is the number of rows (users) and K is the number matrix S through an exhaustive search that maximizes the
+of columns (channels) in the matrices,
+(cid:80)N
+S = 2 for all sum data rate. The complete dataset is partitioned into three
+i=1 ij
+j ∈{1,...,K} in valid channel assignments. distinct sets: 70% for training, 15% for validation during
+By employing this custom loss function, the model is model development and hyperparameter tuning, and 15% for
+trained to optimize the alignment between the predicted and final testing and performance evaluation.
+actualchannel-selectionmatriceswhilestrictlyadheringtothe The training process employs an adaptive learning rate
+row and column constraints that characterize valid channel schedule featuring warm-up and decay phases. The warm-up
+assignments. This approach enables the model to efficiently phasepreventsearlytraininginstability,whilethedecayphase
+discern the optimal user-channel allocations among numerous fine-tunesmodelconvergence.Earlystoppingbasedonvalida-
+possibilities,aligningwithoursum-ratemaximizationstrategy tionlosspreventsoverfitting,withmodelcheckpointingtosave
+while ensuring compliance with the defined constraints. the best-performing configurations. Algorithm 1 summarizes
+InpracticaldownlinkMC-NOMAdeployments,pairingtwo the complete training procedure.
+users per channel is the standard configuration to limit SIC 2) Scalability Enhancement: The implementation of the
+latency and receiver complexity; thus, we adopt N = 2K attention-basedtransformerframeworkforlargeCNRmatrices
+in our evaluations (see [12] and related works). The learning presents significant computational challenges. As matrix sizes
+formulation and loss function, however, generalize directly increase, the computational demands and memory require-
+to M > 2 users per channel by replacing the column-sum ments make the generation of training datasets through
+constraint “2” with “M” in MSE . Specifically, the row-sum exhaustive search prohibitive. To address this, we develop a
+col
+(cid:80)
+constraint remains S = 1 (one channel per user), matrixexpansionstrategythatenablestrainingonsmallersys-
+k n,k
+(cid:80)
+while the column-sum constraint becomes S = M tems while maintaining applicability to larger configurations.
+n n,k
+(exactly M users per channel). The structural term in the Our approach utilizes simulated CNR matrices of size N×
+loss function is then modified from (cid:80) ( (cid:80) Sˆ − 2)2 to K to train models for handling (N +2)×(K +1) systems.
+k n n,k
+(cid:80) ( (cid:80) Sˆ −M)2, with all other components unchanged. The expansion process introduces an additional column and
+k n n,k
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 7 =====
+4932 IEEETRANSACTIONSONCOGNITIVECOMMUNICATIONSANDNETWORKING,VOL.12,2026
+two rows at arbitrary positions in the CNR matrix. For the TABLEI
+expandedCNRmatrixG
+expanded
+,withi
+1
+,i
+2
+asindicesofadded ASSIGNMENT-TIMECOMPLEXITY(PERSNAPSHOT)
+rows and j as the index of the added column:
+ 
+G ϵ1 G
+1:i1−1,1:j−1 i1−1 1:i1−1,j:K
+  ϵ1T j−1 Φ ϵ1T K−j+1  
+G expanded =
+
+G i1:i2−1,1:j−1 ϵ1 i2−i1 G i1:i2−1,j:K
+
+ ϵ1T j−1 Φ ϵ1T K−j+1 
+G ϵ1 G
+i2:N,1:j−1 N−i2+1 i2:N,j:K
+where ϵ is a small positive value chosen to preserve attention
+mechanismeffectiveness,Φisclosetounityforthenormalized
+matrix, and 1 n represents a vector of ones of length n. 4 d , the FFN requires O(Nd d + Nd d ) =
+model model f f model
+Thecorrespondingexpandedchannel-selectionmatrixmain- O(Nd2 ) operations per layer. The number of parameters
+model
+tains the structural constraints: in the FFN is also O(d2 ) per layer.
+model
+ 
+S 0 S Combining all components, the total time complexity of
+1:i1−1,1:j−1 i1−1 1:i1−1,j:K
+S expanded =     S i1:i 0 2− T j− 1, 1 1:j−1 0 i2 1 −i1 S i 0 1: T K i2 − − j 1 + ,j 1 :K     L a ( f N or 2 w d a m r o d de p l a + ss N t d hr 2 m o o u de g l ) h ). L encoder layers is O(NKd model +
+ 0T j−1 1 0T K−j+1  During training, the backward pass increases the computa-
+S 0 S tional cost due to gradient computations. The self-attention
+i2:N,1:j−1 N−i2+1 i2:N,j:K
+backward pass requires O(N2d + Nd2 ) per layer,
+where 0 is a vector of zeros of length n. This expansion model model
+n whiletheFFNbackwardpassaddsanotherO(Nd2 ).Thus,
+strategy preserves attention patterns while extending the input model
+thetotaltraining-timecomplexityremainsinthesameasymp-
+space. To enhance generalization, we augment the training
+totic order as the forward pass but with increased constants.
+dataset with actual (N + 2) × (K + 1) CNR matrices and
+Thespacecomplexityduringtrainingmustaccountforsev-
+their optimal channel-selection matrices.
+eralcomponents:modelparameterswithO(Ld2 ),attention
+model
+matricesperlayerwithO(LN2)(aggregatedoverallattention
+F. Complexity Analysis
+heads), layer normalization parameters with O(Ld ), and
+model
+We analyze the computational complexity of the pro- intermediateactivationswithO(LNd ).Additionally,stor-
+model
+posed encoder-only transformer by examining the embedding ing gradients and auxiliary buffers for backpropagation adds
+process, the self-attention mechanism, and the feed-forward approximately O(L(d2 +N2 +Nd )). Therefore, the
+model model
+network. Both time and space complexity are considered for total space complexity during training is O(L(d2 +N2+
+model
+the training and inference phases, based on the input CNR Nd )).
+model
+matrix G ∈ RN×K, where N is the number of users and K During inference, only the forward pass is executed,
+is the number of frequency channels. so intermediate results needed for gradient computation are
+TheembeddinglayerfirstprojectseachK-dimensionalrow not stored. The inference-time complexity therefore remains
+ofGintoad -dimensionalvector.Thisoperationinvolves O(NKd + L(N2d + Nd2 )), while the space
+model model model model
+a matrix multiplication of complexity O(NKd ) and the complexity retains the same asymptotic order O(L(d2 +
+model model
+additionofabiastermwithcomplexityO(Nd ).Positional N2 +Nd )), though with smaller constant factors since
+model model
+encoding is then added to the embedded matrix, requir- gradients and optimizer states are absent.
+ing another O(Nd ) operations. The total space required In comparison to traditional exhaustive search methods
+model
+includes O(Kd ) for the projection weights, O(d ) for for channel assignment, which require factorial complexity
+model model
+the bias vector, and O(Nd ) for storing the positional O(N!),thetransformermodelachievespolynomial-timecom-
+model
+encodings. plexity. For instance, when N = 10 and K = 5, the number
+Within each encoder layer, the self-attention mechanism of valid channel-selection matrices is 10!/25 = 113,400.
+dominates the computational cost. For each of the h attention This factorial growth renders exhaustive search infeasible for
+heads, the model computes query, key, and value projec- moderate values of N, whereas the transformer’s quadratic
+tions,eachwithcomplexityO(Nd d )andparametersize scaling in N and linear scaling in L provide a tractable and
+model k
+O(d d ),whered =d /h.Theattentionscorematrix scalable solution for realistic NOMA systems.
+model k k model
+Q K⊤ has complexity O(N2d ), and computing the softmax Forcompleteness,wepositionourencoder-onlytransformer
+i i k
+adds O(N2) operations. Multiplying the attention weights against common alternatives. CNN/U-Net baselines treat the
+by the value matrix also incurs a cost of O(N2d ). After N ×K CNR matrix as an image with local receptive fields;
+k
+processingallheads,theoutputsareconcatenatedandlinearly capturing the dense, all-to-all user–channel coupling therefore
+projectedwithcostO(Nd2 ).Summingallcomponents,the requires substantial depth. A GNN formulation models a
+model
+overall time complexity of the attention mechanism per layer weighted user–channel bipartite graph with E=NK edges
+is O(Nd2 +N2d ). (or a hypergraph over triples (i,j,k)); message passing then
+model model
+The position-wise feed-forward network (FFN) in each incurs per-layer cost O(Ed2) = O(NKd2) and typically
+encoder layer consists of two linear transformations separated needs multiple hops for global context, which can lead to
+by a ReLU activation. Using the standard setting d = over-smoothing on dense graphs. RL approaches demand
+f
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 8 =====
+DONGetal.:TRANSFORMER-BASEDDYNAMICRESOURCEALLOCATIONFORNOMASYSTEMS 4933
+episode-wise rollouts during training and are sensitive to long-term stability while considering the dynamics of channel
+reward shaping; at test time they evaluate a learned policy in variations. We formulate this as a constrained optimization
+one forward pass. By contrast, self-attention computes global problemovertimehorizonT,wheretheoptimizationvariables
+dependencies in a single pass and yields a deterministic map- constitute the channel assignment tensor S∈{0,1}N×K×T.
+pingG(cid:55)→Swithpolynomialassignment-timecomplexity.The For each time step t, given the instantaneous CNR matrix
+resulting asymptotic costs are summarized in Table I, which G , the sum rate is given by
+:,:,t
+complements the layer-wise derivations above and motivates
+K
+our architectural choice for MC-NOMA channel assignment. (cid:88)
+R (t)= [R (t)+R (t)], (21)
+sum 1,k 2,k
+k=1
+IV. ADAPTIVECHANNELASSIGNMENTFORMC-NOMA
+SYSTEMSINTIME-VARYINGCHANNELS
+whereR
+1,k
+(t)andR
+2,k
+(t)aretheachievableratesforthetwo
+users assigned to channel k at time t, calculated as
+In practical wireless environments, channel conditions
+undergo continuous variations due to fading, mobility, and R (t)=Blog (1+p (t)g (t)), (22)
+1,k 2 1,k 1,k
+environmental changes. To address these dynamic scenarios, (cid:18) (cid:19)
+p (t)g (t)
+we extend our transformer-based framework to handle time- R 2,k (t)=Blog 2 1+ 1+ 2 p ,k (t) 2 g ,k (t) . (23)
+varying channels, enabling adaptive resource allocation that 1,k 2,k
+balances performance optimization with system stability. Tocapturethecostofchannelreassignments,wedefinethe
+switching cost between consecutive time steps as
+A. Time-Varying Channel Model N K
+(cid:88)(cid:88)
+Instead of processing a single CNR snapshot, we consider C switch (t)= |S n,k,t −S n,k,t−1 |, (24)
+a three-dimensional CNR tensor G ∈ RN×K×T, where T n=1k=1
+represents the number of time indices in the observation win- which counts the total number of changed assignments.
+dow.Wemodelthetime-varyingchannelcoefficienth n,k (t)of This switching cost metric provides an intuitive measure of
+user n on channel k at time t differently for non-line-of-sight reconfiguration overhead by directly counting the number
+(NLOS) and line-of-sight (LOS) scenarios. of assignment changes that trigger system adaptation pro-
+For NLOS environments (Rayleigh fading), the channel cedures including signaling, SIC reconfiguration, and power
+coefficient follows a complex Gaussian process with temporal reallocation.
+correlation characterized by √ a first-order autoregressive (AR- The temporal optimization problem is formulated as
+(cid:112) (cid:0) (cid:1)
+1)model,h (t)= β 1−τ2v (t)+τv (t−1) ,
+n,k n,k n,k n,k
+T
+where β represents the large-scale fading coefficient, τ ∈ (cid:88)
+n,k maximize [R (t)−λ C (t)] (25a)
+[0,1] is the temporal correlation coefficient, and v n,k (t) ∼ S sum s switch
+t=1
+CN(0,1) is a complex circular symmetric Gaussian random
+K
+variable. For LOS environments (Rician fading), we modify subject to (cid:88) S =1, ∀n,t (25b)
+n,k,t
+the AR-1 model to include the mean component, h (t) =
+√ (cid:0) √ (cid:1) n,k k=1
+α n,k + 2σ2 1−τ2v n,k (t)+τv n,k (t−1) , where α n,k N
+(cid:88)
+represents the complex LOS component with |α n,k |2 = S n,k,t =2, ∀k,t (25c)
+s2, and 2σ2 = β n,k − s2 is the power of the scattered n=1
+components. The corresponding CNR tensor elements are S ∈{0,1}, ∀n,k,t (25d)
+n,k,t
+G = |h (t)|2/(N B),∀n,k,t, where N is the noise
+n,k,t n,k 0 0 R (t),R (t)≥R , ∀k,t (25e)
+1,k 2,k min
+power spectral density and B is the channel bandwidth, both
+assumed constant across time and channels. where λ is the switching cost penalty and R is the mini-
+s min
+For mobile wireless channels under isotropic scattering mum rate requirement. Constraint (25b) ensures each user is
+conditions, the temporal correlation coefficient τ of the chan- assignedtoexactlyonechannelpertimeslot.Constraint(25c)
+nel coefficients can be modeled using Jake’s model τ = requires each channel to serve exactly two users for NOMA
+J (2πf T ), where J is the zero-order Bessel function of operation. Constraint (25d) enforces binary assignment vari-
+0 d s 0
+the first kind, f =vf /c is the maximum Doppler frequency ables.Constraint(25e)guaranteesminimumraterequirements
+d c
+(with v being the relative velocity, f the carrier frequency, for both users on each channel to maintain quality of service.
+c
+and c the speed of light), and T is the sampling period. The To regulate reassignment decisions based on channel varia-
+s
+sampling period is chosen to satisfy T ≤ 0.1/f to capture tions, we introduce a binary indicator δ for each time step
+s d t
+the channel variations adequately. (cid:40)
+1, if ∥G −G ∥ ≥η ·∥G ∥
+δ = :,:,t :,:,t−1 F th :,:,t−1 F
+t
+0, otherwise
+B. Extended Optimization Framework
+(26)
+Building upon the sum-rate maximization strategy estab-
+lished in Section II, we extend our optimization framework where η is a predefined threshold. This binary indicator is
+th
+to incorporate temporal aspects of channel assignment in incorporated through an additional constraint
+time-varyingenvironments.Theoptimizationproblemrequires
+(1−δ )C (t)=0, ∀t, (27)
+jointly optimizing instantaneous sum-rate performance and t switch
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 9 =====
+4934 IEEETRANSACTIONSONCOGNITIVECOMMUNICATIONSANDNETWORKING,VOL.12,2026
+which ensures that channel reassignments only occur when into query, key, and value representations
+significant channel variations are detected. When δ = 0,
+t Q =U′ W , K =U′ W , V =U′ W . (28)
+the optimization enforces S = S , maintaining the n n Q n n K n n V
+:,:,t :,:,t−1
+previous assignment. When δ t = 1, the optimization solver The scaled dot-product attention mechanism computes
+searchesforanewoptimalassignmentsubjecttotheswitching
+(cid:18)
+Q
+KT(cid:19)
+cost constraint. A =softmax √n n V , (29)
+n n
+d
+The solution to this optimization problem provides a k
+sequence of channel assignments that balance sum-rate per- which allows focusing on relevant temporal patterns while
+formance with assignment stability. This formulation serves down-weighting less informative time steps. These attention
+as the basis for training our transformer model, which learns outputs pass through normalization and feed-forward layers
+to approximate the optimal assignment policy while adhering as follows
+to the defined constraints.
+C =LayerNorm(U′ +Dropout(A )), (30)
+n n n
+Z =LayerNorm(C +Dropout(FFN(C ))), (31)
+C. Temporal-Aware Transformer Architecture n n n
+We propose a temporal correlation transformer architecture where the feed-forward network introduces non-linearity and
+to effectively process time-varying channel information. The increases representational capacity as
+architecture explicitly models both user-specific temporal pat-
+FFN(x)=ReLU(xW +b )W +b . (32)
+terns and inter-user dependencies hierarchically. This enables 1 1 2 2
+more efficient resource allocation in dynamic channel con- To make current assignment decisions, the representation
+ditions. The input consists of a sequence of CNR matrices corresponding to the most recent time step for each user is
+{G :,:,t−w+1 ,...,G :,:,t } over a window of w time steps. The extracted using Zt n =Z n [w−1,:]. These user-level temporal
+output is the channel assignment matrix S :,:,t for the current summaries are stacked to form a matrix defined as Z =
+time step t. By integrating temporal awareness, this approach [Zt,Zt,...,Zt ],whereeachrowencapsulatesauser’schan-
+1 2 N
+effectively balances instantaneous performance optimization nelhistory.UserpositionalencodingsareaddedthroughZ′ =
+with assignment stability. Z+P, where P ∈ RN×dmodel is the user positional encoding
+The input embedding process maps each CNR matrix to matrix that preserves user ordering information. The user-
+a higher-dimensional representation. For each time step t′ in dimension self-attention processes these temporally-informed
+the observation window, the corresponding CNR matrix is representations to capture inter-user dependencies. Similar to
+transformed using learnable parameters E t′ = G :,:,t′ W E + the temporal stage, the computation includes
+b
+E
+, where W
+E
+∈ RK×dmodel and b
+E
+∈ Rdmodel. This trans-
+Q′ =Z′W′ , K′ =Z′W′ , V′ =Z′W′ , (33)
+formation projects channel information into a latent space Q K V
+that facilitates attention operations while preserving essen- followed by attention computation given as
+tial characteristics. The architecture processes each user’s
+(cid:18) Q′K′T(cid:19)
+temporal sequence independently to capture specific patterns A′ =softmax √ V′. (34)
+that might be obscured in joint processing. For each user d k
+n ∈ {1,...,N}, a temporal sequence is extracted as U n = After normalization and feed-forward operations expressed as
+[E
+t−w+1,n,:
+,E
+t−w+2,n,:
+,...,E
+t,n,:
+], where U
+n
+∈ Rw×dmodel
+C′ =LayerNorm(Z′+Dropout(A′)), (35)
+represents chronological embeddings across the observation
+window. To preserve temporal order information, sinusoidal H=LayerNorm(C′+Dropout(FFN(C′))), (36)
+positional encodings are added according to U′ = U +T,
+n n the final representation H is obtained. This representation
+where T ∈ Rw×dmodel is the temporal positional encoding
+encodes both temporal dynamics and user correlations essen-
+matrix with elements
+tial for optimal channel assignment.
+(cid:18) t′ (cid:19) (cid:18) t′ (cid:19)
+T[t′,2j]=sin , T[t′,2j+1]=cos , The final stage transforms the representation space into
+l2j/dmodel l2j/dmodel
+channelassignmentdecisions.Theoutputlayerprojectshidden
+max max
+where t′ ∈ {0,...,w −1} (local index within the window) representations to channel assignment scores as
+andj ∈{0,...,d model /2−1}.Theseencodingsenabledistinc- S(prob) =softmax(HW ), (37)
+tion between different positions while maintaining translation t O
+invariance in the attention mechanism. where W
+O
+∈Rdmodel×K maps the internal state to the channel
+The architecture employs a hierarchical attention mecha- dimension. The resulting matrix S(prob) ∈ RN×K contains
+t
+nism with two processing stages. The first stage analyzes probability distributions over possible assignments for each
+temporal patterns for each user individually. The second stage user.Thesoftmaxoperationensurestheseprobabilitiessumto
+capturesinter-userdependenciesbasedontemporallyinformed oneacrosschannelsperuser.Theseprobabilitiesdeterminethe
+representations. This approach separates temporal dynamics optimal channel-selection matrix S through argmax selec-
+:,:,t
+from user interactions, leading to better channel assignment tion or more sophisticated constrained assignment algorithms.
+decisions. In the temporal self-attention stage, each user’s The hierarchical architecture offers several advantages for
+sequence is processed independently using multi-head self- NOMA systems in time-varying channels. Processing tem-
+attention.Foreachusern,temporalembeddingsareprojected poral patterns for each user independently before modeling
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 10 =====
+DONGetal.:TRANSFORMER-BASEDDYNAMICRESOURCEALLOCATIONFORNOMASYSTEMS 4935
+inter-usercorrelationshelpsdisentanglecomplexdependencies where ∥Sˆ − Sˆ ∥ measures the Frobenius norm of the
+t t−1 F
+in dynamic environments. This approach balances respon- difference between consecutive assignment matrices, and the
+siveness to channel variations with stability requirements. exponentialtermreducesthepenaltywhensignificantchannel
+The attention mechanisms focus on relevant historical pat- variationsoccur(makingreassignmentsmoreacceptable).The
+terns while considering interference relationships between parameter α controls the sensitivity to channel variations.
+users sharing channels. The end-to-end differentiable nature To balance the different loss components during training,
+facilitates training with custom loss functions incorporat- theweightingparametersλ andλ areadaptivelyadjustedas
+1 2
+ing performance objectives and structural constraints. The λ (e)=λinit·exp(−βe/E ),whereλinit istheinitialweight,
+i i total i
+resulting model generates near-optimal channel assignments e is the current epoch, E is the total number of epochs,
+total
+with lower computational complexity compared to traditional andβ controlsthedecayrate.Thisadaptiveweightingscheme
+optimization approaches. This makes it suitable for real-time graduallyshiftsfocusfromstructuralconstraintstoassignment
+deployment in practical MC-NOMA systems with continu- accuracy as the model learns to generate valid solutions.
+ously evolving channel conditions.
+E. Training Strategy for Time-Varying Channels
+D. Dynamic Loss Function Design
+1) Dataset Construction: The training dataset D comprises
+The loss function for training the temporal-aware trans-
+paired sequences of channel observations and corresponding
+former is designed to jointly enforce optimization objectives
+optimal assignments, represented as D = {(G(i),S(i))}M ,
+and structural constraints of the channel assignment problem. i=1
+where each G(i) ∈ RN×K×T represents a sequence of
+Given the optimal channel assignment S and predicted
+:,:,t CNR observations under specific fading conditions, and S(i)
+channel assignment Sˆ , the complete loss function consists
+:,:,t contains the corresponding optimal channel assignments.
+of three components as
+For each sequence, the optimal assignments are generated
+T T
+L= (cid:88) CrossEntropy(S ,Sˆ )+λ (cid:88) L (Sˆ ) throughaslidingwindowapproachthatbalancesinstantaneous
+:,:,t :,:,t 1 struct :,:,t performance with temporal stability, formulated as
+t=1 t=1
+(cid:124) (cid:123)(cid:122) (cid:125) (cid:124) (cid:123)(cid:122) (cid:125) S∗ =argmax{R (t)−γ∥S −S ∥ }, (41)
+AssignmentAccuracy StructuralConstraints :,:,t sum :,:,t :,:,t−1 F
+T
+S:,:,t
++λ (cid:88) L (Sˆ ,Sˆ ,G ,G ). where R (t) is the sum rate at time t, and γ is a hyperpa-
+2 temp :,:,t :,:,t−1 :,:,t :,:,t−1 sum
+t=2 rameter that denotes the switching cost weight, governing the
+(cid:124) (cid:123)(cid:122) (cid:125)
+balance between maximizing instantaneous performance and
+TemporalStability
+(38) maintaining assignment stability. A larger γ prioritizes stabil-
+ity, while a smaller γ focuses on optimizing the instantaneous
+The first term measures assignment accuracy using
+sum rate. For t = 1, the initial assignment S∗ is obtained
+cross-entropy loss between predicted and optimal channel :,:,1
+by maximizing R (1) without the switching term.
+assignments. The second term enforces the structural sum
+2) Curriculum Learning Strategy: To address the chal-
+constraints of NOMA systems, while the third term promotes
+lenges of learning temporal correlations in channel variations,
+temporal stability by penalizing unnecessary reassignments.
+weimplementacurriculumlearningstrategythatprogressively
+The hyperparameter λ weights the structural constraints to
+1
+exposes the model to longer sequence dependencies. The
+ensure valid NOMA assignments, while λ balances temporal
+2
+sequence length at each training epoch is determined by
+stability against assignment accuracy.
+T =min{T +∆T ·⌊e/E ⌋,T }, where T represents
+The structural loss term enforces two key NOMA con- e min step max e
+the sequence length at epoch e, T is the initial (shortest)
+straints: each user must be assigned to exactly one channel, min
+sequence length, ∆T is the increment step size, E is the
+and each channel must be assigned to exactly two users. This step
+number of epochs between length increases, and T is the
+is formulated as max
+maximum sequence length.
+L (Sˆ )= (cid:88) N (cid:32) (cid:88) K Sˆ −1 (cid:33)2 + (cid:88) K (cid:32) (cid:88) N Sˆ −2 (cid:33)2 , This gradual increase in sequence length allows the model
+struct :,:,t n,k,t n,k,t to first capture short-term patterns before adapting to longer-
+n=1 k=1 k=1 n=1 term dependencies. The parameters T , T , and E are
+(39) min max step
+selectedbasedonthechannelcoherencetimeandthetemporal
+wherethefirsttermensurestherow-sumconstraint(onechan-
+correlation characteristics derived from Jake’s model. The
+nel per user) and the second term enforces the column-sum
+completetrainingprocedureincorporatingcurriculumlearning
+constraint (two users per channel).
+andtemporalstabilityoptimizationisdetailedinAlgorithm2.
+For brevity, we write S and G in place of S and
+t t :,:,t
+3) Optimization and Regularization: The training pro-
+G when the context is clear. The temporal stability loss
+:,:,t
+cess employs a modified Adam optimization algorithm with
+penalizes changes in channel assignment between consecutive
+temporal gradient clipping to ensure stable learning across
+time steps, with the penalty modulated by the magnitude of
+different sequence lengths. The gradient norm is constrained
+channel variations. This is defined as √
+as ∥∇ L ∥ ≤ η · T , where θ represents the model
+L temp (Sˆ t ,Sˆ t−1 ,G t ,G t−1 ) parame θ ter t s 2 and η c√l c i l p ip is the e base clipping threshold. Scaling
+(cid:18) (cid:19)
+∥G −G ∥ the threshold by T accounts for the increasing gradient
+=∥Sˆ −Sˆ ∥ ·exp −α· t t−1 F . (40) e
+t t−1 F ∥G ∥ magnitudes with longer sequences.
+t−1 F
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 11 =====
+4936 IEEETRANSACTIONSONCOGNITIVECOMMUNICATIONSANDNETWORKING,VOL.12,2026
+Algorithm 2 Training Temporal Transformer for Time- operations, respectively. The associated parameter storage is
+Varying Channels O(Kd )fortheembeddingweights,O(d )forthebias,
+model model
+1: Input: (N,K,T), window w, switching weight γ and O((w+N)d model ) for the positional encodings.
+2: Output: Trained temporal transformer M T In the temporal self-attention stage, each user is processed
+3: // Dataset Generation independentlyacrossw timesteps.Forasingleencoderlayer,
+4: for i=1 to M do the cost of computing query, key, and value projections is
+5: Generate G(i) ∈RN×K×T (AR-1 fading) O(Nwd2 ),whiletheattentionscorecomputationandvalue
+model
+6: for t=1 to T do aggregationincurO(Nw2d model ),withanadditionalO(Nw2)
+7: if t=1 then for the softmax normalization. Across L layers, the total
+8: S( :, i : ) ,1 =argmax S R sum (1) temporal attention complexity is therefore
+10 9 : : else S( :, i : ) ,t =argmax S {R sum (t)−γ∥S−S( :, i : ) ,t−1 ∥ F } O (cid:0) L(Nwd2 model +Nw2d model ) (cid:1) .
+11: end if Followingthetemporalstage,thespatialself-attentionoper-
+12: end for ates on the N × d representations obtained from each
+model
+13: end for user’s most recent temporal embedding. For each encoder
+14: // Curriculum Learning + Model Training layer, this requires O(Nd2 ) operations for the Q/K/V
+model
+15: Initialize M T projections, O(N2d model ) for the attention scores and value
+16: for epoch e=1 to E do aggregation,andO(N2)forthesoftmax.AcrossLlayers,the
+17: T e =min{T min +∆T⌊e/E step ⌋,T max } spatial attention complexity is
+1 1 9 8 : : for Sˆ ea t c = h m M in T ib (G atc t− h w w + i 1 th :t ) temporal length T e do O (cid:0) L(Nd2 model +N2d model ) (cid:1) .
+20: L=L accuracy +λ 1 L struct +λ 2 L temp Combining the embedding, temporal, and spatial compo-
+21: Update model parameters with Adam + gradient
+nents, the total forward-pass complexity per time step is
+clipping
+22: end for O (cid:16) wNKd +L (cid:0) N2d +Nw2d +Nwd2 (cid:1)(cid:17) .
+model model model model
+23: Update λ 1 ,λ 2 adaptively
+24: end for ThedominanttermsareO(LN2d model )fromthespatialatten-
+25: return M T tionand O(LNw2d model ) fromthe temporalattention, bothof
+which scale polynomially in N and w.
+During training, additional memory is required to store
+model parameters, intermediate activations, and gradients.
+To enhance robustness across diverse channel conditions,
+The parameter storage is O(Ld2 ). Attention matrices
+a mixed training regime combines various fading scenarios model
+(cid:80) require O(L(Nw2 + N2)) memory, corresponding to the
+through a weighted loss function L = w L ,
+mixed f∈F f f temporal (w × w per user) and spatial (N × N) atten-
+where F encompasses both Rayleigh and Rician fading sce-
+tion maps. The embedding and positional encodings require
+narios with different K-factors, L is the loss for scenario f,
+f
+(cid:80) O(Kd + (w + N)d ), and intermediate activations
+and w are scenario-specific weights satisfying w = model model
+f f∈F f scale as O(L(Nw + N)d ). Storing gradients and opti-
+1. This approach ensures the model generalizes well across model
+mizer states for backpropagation adds another O(L(d2 +
+different fading environments. model
+N2 +Nw2 +Nwd )). Thus, the total training memory
+This comprehensive training approach ensures that the model
+complexity is
+model develops robust capabilities in handling time-varying
+channels while maintaining computational efficiency. The O (cid:0) L(d2 +N2+Nw2+Nwd )+(K+N+w)d (cid:1) ,
+model model model
+model learns to balance the trade-off between maximizing the
+instantaneous sum rate and maintaining assignment stability, with the dominant dependence on N and w coming from the
+adapting its behavior according to the severity of channel attention maps.
+variations. During inference, the model processes one sliding window
+of w time steps at a time. The per-step inference complexity
+is given by the same forward-pass expression above, plus
+F. Complexity Analysis for Time-Varying Channel Assignment
+an additional O(NK) cost to evaluate the channel variation
+We analyze the computational complexity of the proposed threshold δ based on G and G . Inference memory usage
+t t t−1
+temporal-aware transformer architecture for both training and retains the same asymptotic order as in training but with
+inference. The analysis considers the number of users N, smaller constants, since gradients and optimizer states are not
+number of channels K, temporal window size w, embedding stored.
+dimension d , and the number of encoder layers L. Compared to classical optimization-based approaches that
+model
+The input embedding stage projects each CNR matrix solve the combinatorial assignment problem at each time
+G ∈ RN×K into a d -dimensional latent space. For step with factorial complexity O(N!), the transformer-based
+:,:,t model
+a temporal window of length w, this requires O(wNKd ) approach maintains polynomial complexity. The dominant
+model
+operations for the linear projections. Temporal and user terms O(LN2d ) and O(LNw2d ) scale much more
+model model
+positional encodings add O(wNd ) and O(Nd ) favorably with system size, making the proposed method
+model model
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 12 =====
+DONGetal.:TRANSFORMER-BASEDDYNAMICRESOURCEALLOCATIONFORNOMASYSTEMS 4937
+Fig. 6. Training and test loss curves versus epochs for three neural Fig. 7. Test accuracy comparison across epochs for three neural network
+network architectures (Transformer, U-Net, and FCN) in resource allocation architecturesinresourceallocationforsum-ratemaximization(N =10users,
+for sum-rate maximization with N = 10 users and K = 5 channels. K = 5 channels). Transformer (red) achieves superior performance with
+Transformer (red) demonstrates superior performance with the lowest loss the highest accuracy, outperforming both U-Net (blue) and FCN (green)
+values comparedto U-Net(blue) andFCN (green)during both trainingand architecturesthroughoutthetestingphase.
+testingphases.
+scalable and suitable for real-time deployment in dynamic and n layer = 6. Training utilizes 350,000 samples with the
+wireless environments. Adam optimizer (learning rate 10−4, weight decay 10−4)
+for 300 epochs. For comparison, we implement two baseline
+V. NUMERICALRESULTS architectures: (1) Fully Connected Network (FCN): flattens
+theN×K inputmatrixintoavector,processedthroughthree
+We evaluate the proposed transformer-based resource
+hiddenlayerswithdimensions8,6,and4timestheinputsize,
+allocation framework through two simulation scenarios: time-
+respectively,eachincorporatingReLUactivation,dropout(p=
+invariant channels representing static or slow-moving users,
+0.1), and batch normalization; (2) U-Net: treats the N ×K
+and time-varying channels capturing realistic mobile urban
+matrix as a 2D image, employing symmetric encoder-decoder
+environments. Both scenarios consider MC-NOMA downlink
+architecture with skip connections, expanding from 1 to 64 to
+systemswiththepracticalconstraintoftwousersperchannel.
+128 channels in the encoder, processing 256 feature channels
+in the bottleneck, and mirroring the encoder structure in the
+A. Performance Evaluation on Time-Invariant Channels
+decoder with transposed convolutions. Both baselines employ
+For the time-invariant scenario, we consider a base station the same custom loss function combining cross-entropy with
+serving N = 10 users across K = 5 frequency channels, column sum penalty terms.
+satisfying the constraint N = 2K. The system parameters Fig. 6 and Fig. 7 demonstrate the transformer’s superior
+reflect typical 5G small cell deployments: channel bandwidth performance, achieving significantly lower loss values and
+B = 5 MHz per subchannel (total bandwidth 25 MHz), total highertestaccuracycomparedtobothbaselines.Testaccuracy,
+power budget P = 5 W, and minimum rate requirement defined as the element-wise accuracy over the N ×K binary
+T
+R =5 Mbps per user. channel-selection matrix S, reaches 95% after 100 epochs,
+min
+The CNR matrix G∈R10×5 is generated with i.i.d. entries indicating strong agreement with the exhaustive-search labels.
+uniformlydistributedintherange[0,1].Here,g isanormal- Thisadvantagestemsfromthemulti-headself-attentionmech-
+n,k
+ized channel-gain-to-noise ratio used as the input feature for anism’sabilitytocapturecomplexinter-userandinter-channel
+learning;g =1representsthestrongestnormalizedchannel relationships when making assignment decisions.
+n,k
+in the dataset, while values approaching zero correspond to Fig. 8 presents channel assignment accuracy and outage
+severely faded channels. (In linear scale, g ≤ 1 corresponds probability for the transformer-based model, where channel
+to ≤ 0 dB.) This synthetic normalization enables controlled assignment accuracy (top panel) denotes the percentage of
+evaluation of the learning and channel-assignment behavior channels that are validly assigned to exactly two users and
+under challenging conditions. Physical channel models with whose assigned user pairs exactly match the optimal target
+wide dynamic-range CNRs are considered in the time-varying pairingobtainedviaexhaustivesearch.Theoutageprobability
+scenario. (bottom panel) is defined as the fraction of channels with
+Our dataset comprises 500,000 independent channel real- invalidassignments(notassignedtoexactly2users).Whilethe
+izations, with optimal channel assignments S computed via structurallossstronglyencouragesfeasibility,therawnetwork
+exhaustive search to provide ground truth labels. The trans- output may still violate exact column-sum constraints; we
+former architecture employs d = 128, h = 4, therefore report outage probability and apply a lightweight
+model head
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 13 =====
+4938 IEEETRANSACTIONSONCOGNITIVECOMMUNICATIONSANDNETWORKING,VOL.12,2026
+Hungarianassignment—canbeusedasapproximatebaselines.
+These heuristics can provide computationally efficient base-
+lines, but they generally do not guarantee global optimality
+under the coupled MC-NOMA pairing constraints. We there-
+fore use exhaustive search as the gold standard for label
+generation and benchmarking. Consequently, performance
+comparison against this exhaustive benchmark offers a direct
+measure of near-optimality. As demonstrated in Figs. 8–9, the
+proposed transformer achieves near-optimal sum-rate perfor-
+mance relative to the exhaustive benchmark while reducing
+computational complexity from factorial to polynomial order.
+B. Performance Evaluation on Time-Varying Channels
+For time-varying channels, we model a realistic urban
+micro-cell scenario with N = 8 users and K = 4 frequency
+channels. The system operates at a 2 GHz carrier frequency
+Fig.8. Channelassignmentaccuracy(top)andoutageprobability(bottom) with 1 W (30 dBm) transmit power, typical for micro-cell
+versustrainingepochforthetransformer-basedmodelevaluatedontestdata. deployments. Each 5 MHz channel must deliver a minimum
+rate of 2 Mbps per user, representing basic mobile broadband
+service guarantees.
+The channel model is based on 3GPP TR 38.901 speci-
+fications for urban micro-cells (UMi), the standardized 5G
+NR channel model derived from extensive measurement cam-
+paigns, and employs a simplified path-loss and shadowing
+formulation to ensure reproducibility and computational effi-
+ciency. Users are randomly distributed within a 200 m cell
+radius, with 50% experiencing line-of-sight (LOS) and 50%
+non-line-of-sight (NLOS) conditions. Path loss for LOS users
+followsPL =32.4+21log (d)+20log (f )[dB],where
+LOS 10 10 c
+d is the distance in meters and f is the carrier frequency
+c
+in GHz. NLOS users are modeled with an additional 10 dB
+attenuation. Log-normal shadowing with standard deviations
+Fig.9. Sumrateperformanceandefficiencyratioversustrainingepochsfor of 4 dB (LOS) and 7.8 dB (NLOS) is applied to capture
+transformer-basedchannelassignmentin5GNOMAdownlinksystemswith
+realistic large-scale spatial variations.
+N =10usersandK=5channels.
+To obtain a physically meaningful channel-to-noise ratio
+underthetotaltransmitpowerconstraintP =1W,wedefine
+T
+fix-up procedure during deployment to enforce valid chan- an effective CNR as G( n e , ff k, ) t = P T |h n,k (t)|2/(N 0 B), where
+nel assignments. Channel assignment accuracy exceeds 95% h n,k (t) includes both large-scale path loss and small-scale
+after 100 epochs, while outage probability decreases to fading,N 0 isthenoisepowerspectraldensity,andB =5MHz
+5%. Fig. 9 evaluates practical system performance with is the channel bandwidth. Using the standard thermal noise
+transformer-predicted assignments in a system with 5 MHz density−174dBm/Hzanda9dBnoisefigureforuserequip-
+bandwidth per channel, 5 W total power budget, and 5 Mbps ment, the total noise power is N 0 B = −174+10log 10 (5×
+minimum rate requirement per user. Orange circles represent 106)+9=−98 dBm, corresponding to 1.58×10−13 W.
+the sum rate achieved using optimal channel assignment from The resulting effective CNR values G(eff) span a wide
+n,k,t
+exhaustive search, while purple circles show the sum rate dynamic range from approximately −38.3 dB to 73.3 dB,
+usingtransformer-predictedassignments.Resultsareaveraged exceeding 110 dB in total. This range captures the full
+across test channel realizations, with shaded regions indicat- spectrum of channel conditions in urban micro-cells, from
+ing ±1σ variation across independent simulation runs. For severely attenuated links at the cell edge to strong LOS links
+practicaldeployment,invalidchannelpredictionsareautomat- near the base station. Such a wide dynamic range provides
+ically corrected through online adjustments: unassigned users substantial multi-user diversity that MC-NOMA systems can
+are allocated to under-populated channels, while users with effectively exploit.
+weakerCNRsareremovedfromover-populatedchannels.The Temporal dynamics follow an AR-1 model with Rayleigh
+transformer-predicted assignments with simple adjustments fadingappliedtoallusers.Whilethetheoreticalmodeldistin-
+achieve 99.9% of optimal sum rate performance, delivering guishes between Rician fading for LOS and Rayleigh fading
+a spectral efficiency of 6.486 bits/s/Hz at epoch 100. for NLOS users, we adopt Rayleigh fading universally as a
+For completeness, we note that common heuristic pair- conservative approach that represents the most challenging
+ing schemes—such as greedy triple selection or two-stage propagation conditions. With an urban vehicular speed of
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 14 =====
+DONGetal.:TRANSFORMER-BASEDDYNAMICRESOURCEALLOCATIONFORNOMASYSTEMS 4939
+Fig.10. Impactofswitchingcostweight(γ)onoptimalsumrate(top)and Fig. 11. Test accuracy progression over training epochs for the temporal
+keeprate(bottom)intrainingdatageneration. correlationtransformerwithselectedswitchingcostweights.
+v = 30 km/h (8.33 m/s), the maximum Doppler frequency is
+f =vf /c=55.56 Hz. With a sampling period T =1 ms,
+d c s
+the temporal correlation coefficient is τ = J (2πf T ) =
+0 d s
+J (0.3491) ≈ 0.9698, indicating strong correlation between
+0
+consecutive samples. We generate T = 300,000 time sam-
+ples, corresponding to a 5-minute observation window, which
+captures both rapid small-scale fading due to mobility and
+slower variations due to shadowing and user movement.
+The temporal correlation transformer processes input ten-
+sors of dimension [batch_size,w,N,K], where w = 6 rep-
+resents the size of the temporal observation window. The
+architecturecomprises2layersdedicatedtotemporalattention,
+learning patterns across the observation window to capture
+user-specific temporal correlation patterns, and 4 layers for
+spatial attention, capturing inter-user relationships essential
+for optimal pairing decisions. Separate sinusoidal positional Fig.12. Relationshipbetweentestaccuracyandswitchingcostweight(γ)
+encodingsfortemporalandspatialdimensionsmaintainaware- atdifferenttrainingstages(epochs20,40,60,80,and100).
+nessofbothtimesequenceanduseridentities.Thetransformer
+operates with model dimension d =128, n =4 atten- assignments are computed using S∗ =
+model head :,:,t
+tion heads, and dropout rate 0.1 for regularization. argmax {R (t) − γ∥S − S ∥ }. The keep
+S:,:,t sum :,:,t :,:,t−1 F
+The training process employs a custom loss function com- rate is defined as the percentage of unchanged channel
+bining cross-entropy classification with structural constraint assignments between consecutive time steps. Increasing
+penalties to enforce the two-users-per-channel requirement. γ slightly reduces the optimal sum rate but substantially
+Training data incorporates a switching cost weight γ to improves assignment stability. At γ = 0.05, approximately
+balance instantaneous sum-rate performance against temporal 75% of assignments remain unchanged between consecutive
+stability in channel assignments. For stable neural network steps, compared to less than 10% when γ =0.
+training, we apply logarithmic transformation followed by Fig.11showstestaccuracyprogressionforvariousγvalues.
+min-max normalization: G = ln(1+G)−min(ln(1+G)) . All configurations exceed 90% accuracy after 40 training
+norm max(ln(1+G))−min(ln(1+G))
+This preprocessing maps the wide dynamic range of CNR epochs, with higher γ values achieving superior performance
+valuesto[0,1]whilepreservingrelativechannelstrengths.The due to reduced temporal changes in channel assignment.
+originalCNRvaluesareretainedforsumratecalculationsand Fig. 12 confirms this trend across multiple independent sim-
+performance evaluation. Curriculum learning, progressively ulation runs with different channel fading realizations. The
+exposing the model to longer sequence dependencies, proves transformer successfully learns to balance instantaneous opti-
+essential for stable training with larger window sizes. mality with practical channel assignment stability.
+The switching cost weight γ balances instantaneous Runtimeanalysisconfirmsthatoncetrained,thetransformer
+performance against assignment stability. Fig. 10 illustrates model achieves significantly faster inference compared to
+this trade-off across γ values from 0 to 0.1, where optimal exhaustive search methods, with computational advantages
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 15 =====
+4940 IEEETRANSACTIONSONCOGNITIVECOMMUNICATIONSANDNETWORKING,VOL.12,2026
+becoming more pronounced as system size increases. The (e.g., fairness and QoS prioritization), and more detailed
+combination of near-optimal performance (99% of opti- channel and interference models.
+mal sum rate) and real-time inference capability positions
+the temporal correlation transformer as a practical solution REFERENCES
+for dynamic wireless environments requiring instantaneous
+[1] Y.Chenetal.,“Towardthestandardizationofnon-orthogonalmultiple
+resource allocation decisions. access for next generation wireless networks,” IEEE Commun. Mag.,
+These comprehensive numerical results demonstrate the vol.56,no.3,pp.19–27,Mar.2018.
+effectiveness of the proposed transformer-based resource [2] Y. Liu et al., “Evolution of NOMA toward next generation multiple
+access(NGMA)for6G,”IEEEJ.Sel.AreasCommun.,vol.40,no.4,
+allocation framework for MC-NOMA systems. The model
+pp.1037–1071,Apr.2022.
+consistently achieves high accuracy in identifying optimal [3] Y. Liu, W. Yi, Z. Ding, X. Liu, O. A. Dobre, and N. Al-Dhahir,
+channelassignmentsacrossdifferentsystemscalesandvarying “Developing NOMA to next generation multiple access: Future vision
+and research opportunities,” IEEE Wireless Commun., vol. 29, no. 6,
+channel conditions, while providing substantial computational
+pp.120–127,Dec.2022.
+advantages over traditional methods. [4] Z. Ding, X. Lei, G. K. Karagiannidis, R. Schober, J. Yuan, and
+V.K.Bhargava, “A survey on non-orthogonal multiple access for 5G
+networks: Research challenges and future trends,” IEEE J. Sel. Areas
+VI. CONCLUSION
+Commun.,vol.35,no.10,pp.2181–2195,Oct.2017.
+We developed transformer-based approaches for dynamic [5] Y.Fu,L.Salaün,C.W.Sung,andC.S.Chen,“Subcarrierandpower
+resource allocation in MC-NOMA downlink systems that allocation for the downlink of multicarrier NOMA systems,” IEEE
+Trans.Veh.Technol.,vol.67,no.12,pp.11833–11847,Dec.2018.
+balance performance optimization with computational effi-
+[6] L.Lei,D.Yuan,C.K.Ho,andS.Sun,“Powerandchannelallocationfor
+ciency. Specifically, we proposed an encoder-only transformer non-orthogonalmultipleaccessin5Gsystems:Tractabilityandcompu-
+for time-invariant channels and a hierarchical temporal-aware tation,”IEEETrans.WirelessCommun.,vol.15,no.12,pp.8580–8594,
+Dec.2016.
+transformer for time-varying channels. Across the evalu-
+[7] F. Fang, H. Zhang, J. Cheng, and V. C. M. Leung, “Energy-efficient
+ated settings, the proposed models achieved high accuracy resource allocation for downlink non-orthogonal multiple access net-
+in recovering near-optimal channel assignments relative to work,”IEEETrans.Commun.,vol.64,no.9,pp.3722–3732,Sep.2016.
+[8] A. J. Muhammed, Z. Ma, P. D. Diamantoulakis, L. Li, and
+exhaustive-search labels, while the multi-head self-attention
+G.K.Karagiannidis, “Energy-efficient resource allocation in multicar-
+mechanism effectively captured complex user–channel depen- rier NOMA systems with fairness,” IEEE Trans. Commun., vol. 67,
+dencies and outperformed conventional neural-network base- no.12,pp.8639–8654,Dec.2019.
+[9] E.C.Cejudo,H.Zhu,andJ.Wang,“Resourceallocationinmulticarrier
+lines.Moreover,theproposedcustomlossfunctionspromoted
+NOMA systems based on optimal channel gain ratios,” IEEE Trans.
+NOMA-specific structural feasibility and temporal stability, WirelessCommun.,vol.21,no.1,pp.635–650,Jan.2022.
+enabling sum-rate performance with practical assignment [10] B.Di,L.Song,andY.Li,“Sub-channelassignment,powerallocation,
+validity. anduserschedulingfornon-orthogonalmultipleaccessnetworks,”IEEE
+Trans.WirelessCommun.,vol.15,no.11,pp.7686–7698,Nov.2016.
+The computational tractability of the framework was quan-
+[11] S.Zhang,B.Di,L.Song,andY.Li,“Sub-channelandpowerallocation
+tified in Sections III-F and IV-F via explicit time and for non-orthogonal multiple access relay networks with amplify-and-
+space complexity derivations. For time-invariant channels, forward protocol,” IEEE Trans. Wireless Commun., vol. 16, no. 4,
+pp.2249–2261,Apr.2017.
+the encoder-only transformer reduces assignment complex-
+[12] J. Zhu, J. Wang, Y. Huang, S. He, X. You, and L. Yang, “On optimal
+ity from factorial order (exhaustive search) to polynomial powerallocationfordownlinknon-orthogonalmultipleaccesssystems,”
+time, O (cid:0) NKd + L(N2d + Nd2 ) (cid:1) . For time- IEEEJ.Sel.AreasCommun.,vol.35,no.12,pp.2744–2757,Dec.2017.
+model model model
+[13] N. Yang, H. Zhang, K. Long, H.-Y. Hsieh, and J. Liu, “Deep neural
+varying channels, the temporal-aware architecture maintains
+network for resource management in NOMA networks,” IEEE Trans.
+polynomial complexity per scheduling instant, dominated Veh.Technol.,vol.69,no.1,pp.876–886,Jan.2020.
+by spatial self-attention O(LN2d ) and per-user tempo- [14] H.Huang,Y.Yang,Z.Ding,H.Wang,H.Sari,andF.Adachi,“Deep
+model
+ral self-attention O(LNw2d ) over a window of length learning-based sum data rate and energy efficiency optimization for
+model MIMO-NOMAsystems,”IEEETrans.WirelessCommun.,vol.19,no.8,
+w. Together with the training procedures summarized in
+pp.5373–5388,Aug.2020.
+Algorithms 1 and 2, these results demonstrate scalability to [15] H.Zhang,H.Zhang,K.Long,andG.K.Karagiannidis,“Deeplearning
+realistic system sizes. basedradioresourcemanagementinNOMAnetworks:Userassociation,
+subchannelandpowerallocation,”IEEETrans.Netw.Sci.Eng.,vol.7,
+Inpracticaldeployment,inferenceatthebase-stationsched-
+no.4,pp.2406–2415,Oct.2020.
+ulerrequiresasingleforwardpasswithpolynomialcomplexity [16] C.He,Y.Hu,Y.Chen,andB.Zeng,“Jointpowerallocationandchannel
+in N and can leverage standard implementation accelerations assignmentforNOMAwithdeepreinforcementlearning,”IEEEJ.Sel.
+AreasCommun.,vol.37,no.10,pp.2200–2210,Oct.2019.
+such as minibatching of multiple channel snapshots (e.g.,
+[17] W. Ahsan, W. Yi, Z. Qin, Y. Liu, and A. Nallanathan, “Resource
+across subbands/PRB groups) and mixed-precision execution. allocation in uplink NOMA-IoT networks: A reinforcement-
+A lightweight online validity fix-up—reassigning unallocated learning approach,” IEEE Trans. Wireless Commun., vol. 20, no. 8,
+pp.5083–5098,Aug.2021.
+userstounder-loadedchannelsanddroppingtheweakestusers
+[18] S.Wang,T.Lv,W.Ni,N.C.Beaulieu,andY.J.Guo,“Jointresource
+from over-loaded channels—can enforce feasible assignments
+managementforMC-NOMA:Adeepreinforcementlearningapproach,”
+with negligible overhead. Because inference does not require IEEE Trans. Wireless Commun., vol. 20, no. 9, pp.5672–5688,
+iterative search or policy rollouts, the proposed approach is Sep.2021.
+[19] C.Chaieb,F.Abdelkefi,andW.Ajib,“Deepreinforcementlearningfor
+well suited to tight real-time scheduling budgets in dynamic
+resourceallocationinmulti-bandandhybridOMA-NOMAwirelessnet-
+wireless environments. works,”IEEETrans.Commun.,vol.71,no.1,pp.187–198,Jan.2023.
+Future work will further enhance scalability and extend the [20] F. Obite, A. Krayani, A. S. Alam, L. Marcenaro, A. Nallanathan, and
+C. Regazzoni, “Exploring active inference for efficient resource allo-
+framework to heterogeneous NOMA settings with variable
+cation in AAV-enabled cognitive NOMA uplink,” IEEE Trans. Cognit.
+numbers of users per channel, additional practical constraints Commun.Netw.,vol.11,no.4,pp.2632–2647,Aug.2025.
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
+===== Page 16 =====
+DONGetal.:TRANSFORMER-BASEDDYNAMICRESOURCEALLOCATIONFORNOMASYSTEMS 4941
+[21] A. Vaswani et al., “Attention is all you need,” in Proc. 31st Conf. Jun Huang (Senior Member, IEEE) received the
+Neural Inf. Process. Syst. (NeurIPS), Long Beach, CA, USA, 2017, Ph.D. degree (Hons.) from the Institute of Net-
+pp.5998–6008. work Technology, Beijing University of Posts and
+[22] Y. Wang, Z. Gao, D. Zheng, S. Chen, D. Gündüz, and H. V. Poor, Telecommunications,China,in2012.
+“Transformer-empowered6Gintelligentnetworks:FrommassiveMIMO He was a Visiting Scholar at The University
+processing to semantic communication,” IEEE Wireless Commun., of British Columbia, a Research Fellow at the
+vol.30,no.6,pp.127–135,Dec.2023. South Dakota School of Mines and Technology
+[23] J. Zhang et al., “Decision transformers for wireless communications: and The University of Texas at Dallas, and a
+A new paradigm of resource management,” IEEE Wireless Commun., Guest Professor at the National Institute of Stan-
+vol.32,no.2,pp.180–186,Apr.2025. dards and Technology. He held a full-professor
+[24] J.Devlin,M.-W.Chang,K.Lee,andK.Toutanova,“BERT:Pre-training appointment at Northwestern Polytechnical Univer-
+ofdeepbidirectionaltransformersforlanguageunderstanding,”inProc. sity and Chongqing University of Posts and Telecommunications, China,
+Conf. North Amer. Chapter Assoc. Comput. Linguistics, Hum. Lang. from2015to2021.HeiscurrentlyanAssistantProfessorwiththeDepartment
+Technol.Minneapolis,MI,USA,vol.1,Jun.2019,pp.4171–4186. of Electrical Engineering and Computer Science (EECS), South Dakota
+[25] J. L. Ba, J. R. Kiros, and G. E. Hinton, “Layer normalization,” 2016, StateUniversity.Beforethat,hewasaNon-TenureTrackFacultyMemberat
+arXiv:1607.06450. Baylor University. He was a recipient of the Best Paper Award from IEEE
+IPCCCin2025andEAIMobimediain2019,theOutstandingServiceAward
+from ACM RACS in 2017, 2018, and 2019, and the Outstanding Research
+Award(TierI)fromCQUPTin2019.Healsochairedandco-chairedmultiple
+conferences in communications and networking, and organized numerous
+workshops at major IEEE and ACM events. He is the Technical Editor of
+ACMSIGAPPAppliedComputingReviewandanAssociateEditorofDigital
+Communications and Networks and ICT Express. He guest-edited several
+specialissuesinIEEE/ACMjournals.
+RobertW.HeathJr.(Fellow,IEEE)waswithThe
+University of Texas at Austin, most recently as a
+Cockrell Family Regents Chair of Engineering and
+the Director of UT SAVES from 2002 to 2020.
+From2020to2023,hewastheLampeDistinguished
+ProfessorofNorthCarolinaStateUniversityandthe
+Co-Founder of 6GNC. He is currently the Charles
+LeePowellChairofWirelessCommunicationswith
+the Department of Electrical and Computer Engi-
+neering, University of California San Diego. He is
+Liang (Leon) Dong (Senior Member, IEEE) alsothePresidentandtheCEOofMIMOWireless
+received the B.S. degree in applied physics with a Inc. He authored Introduction to Wireless Digital Communication (Prentice
+minor incomputer engineeringfrom Shanghai Jiao Hall,2017)andDigitalWirelessCommunication:PhysicalLayerExploration
+TongUniversity,Shanghai,China,in1996,andthe LabUsingtheNIUSRP(NationalTechnologyandSciencePress,2012)and
+M.S. and Ph.D. degrees in electrical and computer co-authoredMillimeterWaveWirelessCommunications(PrenticeHall,2014)
+engineeringfromTheUniversityofTexasatAustin, and Foundations of MIMO Communication (Cambridge University Press,
+Austin,TX,USA,in1998and2002,respectively. 2018).
+From 2002 to 2004, he was a Post-Doctoral Dr.HeathJr.wasselectedasafellowoftheNationalAcademyofInventors
+Research Associate with the Department of Elec- in2017.HewastheMember-at-LargeontheIEEECommunicationsSociety
+trical Engineering, University of Notre Dame. Board of Governors from 2020 to 2022 and the IEEE Signal Processing
+From2004to2011,hewaswithWesternMichigan Society Board of Governors from 2016 to 2018. In 2024, he was selected
+University,asaFacultyMember,wherehewaspromotedtoaTenuredAsso- asafellowofAmericanAssociationfortheAdvancementofScience.Heis
+ciateProfessorwiththeDepartmentofElectricalandComputerEngineering. an Elected Member of the National Academy of Engineers. He has been
+HejoinedBaylorUniversity,Waco,TX,USA,in2011,whereheiscurrently theco-authorofanumberofaward-winningconferenceandjournalpapers,
+an Associate Professor of electrical and computer engineering. He held a including recently the 2017 Marconi Prize Paper Award, the 2019 IEEE
+visitingappointmentwiththeDepartmentofElectricalEngineering,Stanford Communications Society Stephen O. Rice Prize, the 2020 IEEE Signal
+University,in2015.HeisanAdjunctAssociateProfessorofradiologywith Processing Society Donald G. Fink Overview Paper Award, the 2021 IEEE
+The University of Texas Southwestern Medical Center. His research has Vehicular Technology Society Neal Shepherd Memorial Best Propagation
+been supported by the National Science Foundation, the National Institutes PaperAward,andthe2022IEEEVehicularTechnologySocietyBestVehicular
+of Health, the U.S. Department of Defense, the National Aeronautics and Electronics Paper Award. Other notable awards include the 2017 EURASIP
+Space Administration, and industry partners, including L3Harris, Intel, and Technical Achievement Award, the 2019 IEEE Kiyo Tomiyasu Award,
+ExxonMobil. His research interests include digital signal processing, com- the 2021 IEEE Vehicular Technology Society James Evans Avant Garde
+munication theory, wireless communications and networking, cyber-physical Award, and the 2025 IEEE/RSE James Clerk Maxwell Medal. He was the
+systemsandsecurity,andartificialintelligenceandmachinelearningforsignal Editor-in-Chief of IEEE Signal Processing Magazine from 2018 to 2020.
+processing,communications,andbiomedicalapplications. He is a licensed Amateur Radio Operator, a Private Pilot, and a Registered
+Dr.DongisamemberofAmericanPhysicalSociety. ProfessionalEngineerinTX,USA.
+Authorized licensed use limited to: BEIJING UNIVERSITY OF POST AND TELECOM. Downloaded on June 01,2026 at 12:47:16 UTC from IEEE Xplore. Restrictions apply.
