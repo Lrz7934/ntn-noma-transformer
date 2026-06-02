@@ -36,3 +36,6 @@ data_cache/
 
 # Overnight run backups
 outputs/_backup_pre_overnight/
+
+# Third-party PDFs (IEEE copyright, keep local only)
+*.pdf
