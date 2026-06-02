@@ -19,7 +19,7 @@ run_variant () {
     local var="$1"
     note "------------ $var ------------"
     local t0=$(date +%s)
-    $CAFF "$PY" scripts/overnight_c2_train_power.py --variant "$var" 2>&1 | tee -a "$LOG"
+    $CAFF "$PY" scripts/v2_powerhead_v2/train_power.py --variant "$var" 2>&1 | tee -a "$LOG"
     local rc=${PIPESTATUS[0]}
     local dt=$(( $(date +%s) - t0 ))
     [ $rc -eq 0 ] && note "$var DONE in ${dt}s" || note "$var FAILED (rc=$rc) in ${dt}s"
@@ -30,7 +30,7 @@ run_variant C2p
 run_variant C3p
 
 note "------------ generating report ------------"
-"$PY" scripts/overnight_c2_make_report.py 2>&1 | tee -a "$LOG"
+"$PY" scripts/v2_powerhead_v2/make_report.py 2>&1 | tee -a "$LOG"
 
 note "------------ git commit ------------"
 git add -A 2>&1 | tee -a "$LOG"

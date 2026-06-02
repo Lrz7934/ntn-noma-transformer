@@ -20,7 +20,7 @@ import numpy as np
 import torch
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.baselines import channel_gap_pairing, local_search_from_warmstart, local_search_pairing
 from src.channels import NTNChannelMix, RicianChannel, SGChannel, SUChannel, UGChannel
@@ -38,7 +38,7 @@ CHANNEL_REGISTRY = {
     "ntn_mix": NTNChannelMix,
 }
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 CONFIG_PATH = ROOT / "configs/demo.yaml"
 CKPT_PATH = ROOT / "outputs/checkpoints/demo/last.pt"
 OUT_DIR = ROOT / "outputs/alpha_sweep"

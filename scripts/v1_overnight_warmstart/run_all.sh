@@ -49,15 +49,15 @@ run_step () {
     fi
 }
 
-run_step "Step 1: warm-start"   scripts/overnight_step1_warmstart.py
-run_step "Step 2: SIC loss"     scripts/overnight_step2_train_sic.py
-run_step "Step 3: scaling"      scripts/overnight_step3_scaling.py
-run_step "Step 4: OOD"          scripts/overnight_step4_ood.py
+run_step "Step 1: warm-start"   scripts/v1_overnight_warmstart/step1_warmstart.py
+run_step "Step 2: SIC loss"     scripts/v1_overnight_warmstart/step2_train_sic.py
+run_step "Step 3: scaling"      scripts/v1_overnight_warmstart/step3_scaling.py
+run_step "Step 4: OOD"          scripts/v1_overnight_warmstart/step4_ood.py
 
 note "------------------------------------------------------------"
 note "Generating final report ..."
 note "------------------------------------------------------------"
-"$PY" scripts/overnight_make_report.py 2>&1 | tee -a "$LOG"
+"$PY" scripts/v1_overnight_warmstart/make_report.py 2>&1 | tee -a "$LOG"
 
 # Final git snapshot.
 note "Committing overnight results to git ..."

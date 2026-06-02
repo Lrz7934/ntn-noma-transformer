@@ -24,7 +24,7 @@ run_variant () {
     note "$var  start"
     note "------------------------------------------------------------"
     local t0=$(date +%s)
-    $CAFF "$PY" scripts/overnight_c_train_power.py --variant "$var" 2>&1 | tee -a "$LOG"
+    $CAFF "$PY" scripts/v2_powerhead_v1/train_power.py --variant "$var" 2>&1 | tee -a "$LOG"
     local rc=${PIPESTATUS[0]}
     local dt=$(( $(date +%s) - t0 ))
     if [ $rc -eq 0 ]; then
@@ -41,7 +41,7 @@ run_variant C3
 note "------------------------------------------------------------"
 note "Generating final report ..."
 note "------------------------------------------------------------"
-"$PY" scripts/overnight_c_make_report.py 2>&1 | tee -a "$LOG"
+"$PY" scripts/v2_powerhead_v1/make_report.py 2>&1 | tee -a "$LOG"
 
 note "Committing overnight-C results to git ..."
 git add -A 2>&1 | tee -a "$LOG"

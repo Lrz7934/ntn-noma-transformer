@@ -122,7 +122,7 @@ def main():
     try:
         import subprocess, sys
         subprocess.run(
-            [sys.executable, "scripts/overnight_c2_plot_bars.py"],
+            [sys.executable, "scripts/v2_powerhead_v2/plot_bars.py"],
             check=False,
         )
     except Exception as e:
