@@ -55,11 +55,15 @@ provider:
 
 目前已知事实：
 
-- 原版 `Transformer (NTN)` 推理较快，但 `SIC failure rate ≈ 0.135`，不可接受；
-- `Transformer + LS(1 sweep)` 可将 SIC 失败率显著压低，但时延接近 LS，仍需进一步轻量化；
-- `Transformer + LS(2 sweeps)` 可接近或略超过 LS 的 sum-rate，但时延偏高；
+- 原版 `Transformer (NTN)` 推理较快（约 3.3 ms），但 `SIC failure rate ≈ 0.135`，不可接受；
+- `Transformer + LS(1 sweep)` 可将 SIC 失败率显著压低（≈0.006），但时延 6.34 ms，未进目标窗口；
+- `Transformer + LS(2 sweeps)` 可接近或略超过 LS 的 sum-rate，但时延偏高（9.77 ms）；
 - `PowerHead` 动态功率分配探索显示，纯 sum-rate 目标会让 `alpha_strong` 贴上界，不能说明模型学到了真正动态功率分配；
-- `alpha` 扫描说明功率系数会影响 sum-rate 和弱用户速率，但当前主线仍固定 `0.25/0.75`，避免把配对问题和功率问题混在一起。
+- `alpha` 扫描说明功率系数会影响 sum-rate 和弱用户速率，但当前主线仍固定 `0.25/0.75`，避免把配对问题和功率问题混在一起；
+- **`Transformer + SIC-aware repair`（v4，当前主线方法）** 在 K=12, N=6, NTN-Mix 上得到：
+  `sum-rate=4.642`、`SIC failure=0.000`（drop-ok 变体）或 `0.001`（no-drop 变体）、`latency=3.82 ms`。
+  其中 SIC 目标 `<= 0.01` 与延迟目标都达成（延迟甚至比窗口 4.8-5.5 ms 还低 1 ms），sum-rate 距下限 4.65 仅差 0.008，
+  尚未严格进入目标窗口。下一步应在 SIC 安全约束下做一步 sum-rate 微调以补足这 0.008。
 
 # 当前项目目标与实验规则
 
