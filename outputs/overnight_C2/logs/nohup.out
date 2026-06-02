@@ -74,3 +74,29 @@
 saved -> outputs/overnight_C2/figures/fig_C2_compare_all.png
 saved -> outputs/overnight_C2/comparison_report_C2.md
 [master 2026-06-02 03:26:52] ------------ git commit ------------
+[main 7a160a9] overnight-C2: PowerHead with NOMA-compliant alpha (C1p/C2p/C3p)
+ 23 files changed, 2406 insertions(+)
+ create mode 100644 outputs/overnight_C2/comparison_report_C2.md
+ create mode 100644 outputs/overnight_C2/figures/C1p_training_curve.png
+ create mode 100644 outputs/overnight_C2/figures/C2p_training_curve.png
+ create mode 100644 outputs/overnight_C2/figures/C3p_training_curve.png
+ create mode 100644 outputs/overnight_C2/figures/fig_C2_compare_all.png
+ create mode 100644 outputs/overnight_C2/logs/C1p_eval.csv
+ create mode 100644 outputs/overnight_C2/logs/C1p_eval.md
+ create mode 100644 outputs/overnight_C2/logs/C1p_history.json
+ create mode 100644 outputs/overnight_C2/logs/C2p_eval.csv
+ create mode 100644 outputs/overnight_C2/logs/C2p_eval.md
+ create mode 100644 outputs/overnight_C2/logs/C2p_history.json
+ create mode 100644 outputs/overnight_C2/logs/C3p_eval.csv
+ create mode 100644 outputs/overnight_C2/logs/C3p_eval.md
+ create mode 100644 outputs/overnight_C2/logs/C3p_history.json
+ create mode 100644 outputs/overnight_C2/logs/nohup.out
+ create mode 100644 outputs/overnight_C2/logs/pid.txt
+ create mode 100644 outputs/overnight_C2/logs/run.log
+ create mode 100644 scripts/overnight_c2_make_report.py
+ create mode 100644 scripts/overnight_c2_plot_bars.py
+ create mode 100755 scripts/overnight_c2_run_all.sh
+ create mode 100644 scripts/overnight_c2_train_power.py
+[master 2026-06-02 03:26:52] ============================================================
+[master 2026-06-02 03:26:52] Overnight-C2 COMPLETE — report: outputs/overnight_C2/comparison_report_C2.md
+[master 2026-06-02 03:26:52] ============================================================

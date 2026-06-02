@@ -7,3 +7,83 @@ provider:
 ---
 
 你要记住我是一名通信工程的研究生，正在进行研究生毕业论文的撰写，现在写的是其中一个工作点。
+
+# topic1_NTN 项目背景、定位与当前目标
+
+## 项目背景
+
+本项目 `topic1_NTN` 是研究生毕业论文中的一个工作点，主题是：**面向 LEO + UAV 协同非地面网络（NTN）的多载波 NOMA 用户–子载波配对方法**。
+
+应用场景是 6G 空天地一体化接入：LEO 卫星提供广域覆盖，UAV 作为灵活空中平台参与协同接入，地面用户、卫星链路和 UAV 链路共同构成异构 NTN-Mix 场景。项目关注的是该系统中的**下行多载波 NOMA 资源分配子问题**。
+
+系统建模假设：
+
+- 有 `K` 个用户和 `N` 个子载波，当前主要实验满足 `K = 2N`；
+- 每个子载波服务 2 个用户，形成一组 NOMA pair；
+- 每个用户只分配到一个子载波；
+- 当前主实验固定功率分配：`alpha_strong=0.25`，`alpha_weak=0.75`；
+- 每个配对需要满足 SIC 安全条件，当前代码中主要用 `g_strong / g_weak >= min_gain_gap`，默认 `min_gain_gap=1.5`。
+
+研究对象不是完整端到端通信系统，而是：**给定 CNR 矩阵 `G ∈ R^{K×N}` 后，快速输出满足 NOMA 约束的用户–子载波配对方案**。
+
+## 参考工作与本项目定位
+
+本项目参考 Liang Dong 的 Transformer-based 多载波 NOMA 资源分配工作：
+
+- WCNC 2024：`Transformer-Driven Resource Allocation for Enhanced Multi-Carrier NOMA Downlink`；
+- TCCN 2025：`Transformer-Based Dynamic Resource Allocation for Multi-Carrier NOMA Systems`。
+
+参考工作的核心思想是用 encoder-only `Transformer` 从 CNR 矩阵直接预测配对矩阵，避免穷举搜索或复杂迭代优化。
+
+本项目相对于参考工作的主要差异和定位是：
+
+- 不再只考虑地面 Rayleigh 信道，而是面向 NTN-Mix 异构链路；
+- 实现并使用 S-G、S-U、U-G 三类链路模型；
+- 在 Transformer token 中注入 NTN 侧信息，包括 `link_type`、仰角、多普勒等；
+- 训练标签主要由 `Local-Search` 生成，且已有穷举对照验证其接近最优，可作为伪标签；
+- 当前重点不是证明 Transformer 单独一定优于 LS，而是探索 **Transformer 快速初始解 + 轻量安全修复** 的综合性能路线。
+
+## 当前实验基线与已知事实
+
+当前典型实验设置为 `K=12, N=6, NTN-Mix, 20k` 训练样本。主要方法包括：
+
+- `Random`：随机可行配对；
+- `Channel-Gap`：基于信道差的启发式；
+- `Local-Search`：当前强基线和伪标签来源；
+- `Transformer (NTN)`：带 NTN token 的 Transformer；
+- `Transformer + LS`：Transformer 输出作为 LS warm-start 后处理。
+
+目前已知事实：
+
+- 原版 `Transformer (NTN)` 推理较快，但 `SIC failure rate ≈ 0.135`，不可接受；
+- `Transformer + LS(1 sweep)` 可将 SIC 失败率显著压低，但时延接近 LS，仍需进一步轻量化；
+- `Transformer + LS(2 sweeps)` 可接近或略超过 LS 的 sum-rate，但时延偏高；
+- `PowerHead` 动态功率分配探索显示，纯 sum-rate 目标会让 `alpha_strong` 贴上界，不能说明模型学到了真正动态功率分配；
+- `alpha` 扫描说明功率系数会影响 sum-rate 和弱用户速率，但当前主线仍固定 `0.25/0.75`，避免把配对问题和功率问题混在一起。
+
+# 当前项目目标与实验规则
+
+当前工作点的核心目标不是单纯追求最高 sum-rate，而是追求可用于 NOMA 在线资源分配的综合性能：在固定功率分配 `alpha_strong=0.25`、`alpha_weak=0.75` 的前提下，优先实现低 SIC 失败率和低时延，同时保持较高 sum-rate。
+
+## 终极目标指标
+
+后续方法设计、代码修改和实验分析应优先围绕以下目标判断：
+
+- `sum-rate`：目标区间约 `4.65 - 4.80`；
+- `SIC failure rate`：必须压到 `<= 0.01`；
+- `latency`：目标区间约 `4.8 - 5.5 ms/sample`。
+
+## 当前技术路线判断
+
+- 原版 `Transformer` 单独方案虽然时延较低，但 `SIC failure rate ≈ 0.135`，不可接受，不能作为最终方法。
+- 当前主线应是：`Transformer` 快速给出初始配对，再用 `SIC-aware` 轻量修复模块修掉危险配对，而不是直接使用完整 `Local-Search`。
+- `Transformer + LS` 证明了神经网络初始解可以被后处理修好，但完整 LS 微调时延偏高；下一步应做更轻量的 SIC 定向修复。
+- `PowerHead` / 动态功率分配暂不作为当前主线；此前实验显示纯 sum-rate 目标会让功率系数贴上界，不能说明模型学到了真正动态功率分配。
+- `alpha` 扫描只作为辅助分析；主实验仍固定 `0.25/0.75`，以保证与既有 LS、Transformer、warm-start 结果公平可比。
+
+## 后续实验优先级
+
+1. 先降低 `SIC failure rate`，因为 `0.135` 不可接受；
+2. 再控制 `latency`，目标是明显低于或接近 `Transformer+LS(1)`，尽量落在 `4.8 - 5.5 ms/sample`；
+3. 最后在满足 SIC 和 latency 的前提下提升 `sum-rate`；
+4. 不要只用 sum-rate 解释方法优劣，必须同时报告 `SIC failure rate` 和 `latency`。
